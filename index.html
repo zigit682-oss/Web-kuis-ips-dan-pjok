@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Latihan Soal SAS Ganjil Kelas VIII — IPS &amp; PJOK</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+       background:#eef2f9;color:#1f2937;line-height:1.55}
+  .wrap{max-width:900px;margin:0 auto;padding:0 16px}
+  [hidden]{display:none !important}
+
+  /* ---------- HEADER ---------- */
+  header.top{background:linear-gradient(135deg,#1e3a8a,#2563eb);color:#fff;padding:24px 0}
+  header.top h1{margin:0;font-size:20px}
+  header.top p{margin:6px 0 0;font-size:13px;opacity:.92}
+
+  /* ---------- HOME / PILIH PLATFORM ---------- */
+  .home{max-width:1020px;margin:0 auto;padding:30px 16px 70px}
+  .home > h2{font-size:22px;margin:0 0 6px;color:#1e3a8a}
+  .home > p.sub{margin:0 0 22px;color:#64748b;font-size:14px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px}
+
+  .card{background:#fff;border:2px solid #e2e8f0;border-radius:18px;padding:22px;
+        display:flex;flex-direction:column;gap:12px;
+        box-shadow:0 4px 18px rgba(15,23,42,.06);transition:.18s}
+  .card:hover{transform:translateY(-4px);border-color:#2563eb;box-shadow:0 12px 28px rgba(37,99,235,.18)}
+  .card .tag{align-self:flex-start;font-size:11.5px;font-weight:800;letter-spacing:.6px;
+             text-transform:uppercase;padding:5px 12px;border-radius:999px}
+  .card.p1 .tag{background:#dbeafe;color:#1e40af}
+  .card.p2 .tag{background:#fef3c7;color:#92400e}
+  .card h3{margin:0;font-size:19px;color:#0f172a}
+  .card p{margin:0;font-size:13.8px;color:#475569}
+  .card ul{margin:2px 0 6px;padding-left:18px;font-size:13.4px;color:#334155}
+  .card ul li{margin:3px 0}
+  .card .maps{display:flex;gap:8px;flex-wrap:wrap}
+  .card .maps span{background:#f1f5f9;border:1px solid #e2e8f0;color:#1e3a8a;
+                   font-size:12.5px;font-weight:700;padding:4px 11px;border-radius:8px}
+  .card button{margin-top:auto;border:none;padding:13px;border-radius:12px;font:inherit;
+               font-weight:800;font-size:15px;cursor:pointer;color:#fff;transition:.15s}
+  .card.p1 button{background:#2563eb;box-shadow:0 6px 16px rgba(37,99,235,.32)}
+  .card.p1 button:hover{background:#1d4ed8}
+  .card.p2 button{background:#d97706;box-shadow:0 6px 16px rgba(217,119,6,.32)}
+  .card.p2 button:hover{background:#b45309}
+
+  /* ---------- BAR DI ATAS SOAL ---------- */
+  .exam-bar{background:#0f172a;color:#e2e8f0;padding:10px 16px;
+            display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}
+  .exam-bar .left{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .platform-label{font-size:13px;font-weight:800;padding:5px 12px;border-radius:999px}
+  .platform-label.p1{background:#1d4ed8;color:#fff}
+  .platform-label.p2{background:#b45309;color:#fff}
+  .btn-back{background:transparent;border:1px solid #475569;color:#cbd5e1;font:inherit;
+            font-size:13px;font-weight:700;padding:7px 14px;border-radius:9px;cursor:pointer;transition:.15s}
+  .btn-back:hover{background:#1e293b;color:#fff}
+  .timer{font-size:14px;font-weight:800;background:#1e293b;color:#4ade80;
+         padding:6px 14px;border-radius:999px;font-variant-numeric:tabular-nums}
+  .timer.danger{color:#f87171;background:#450a0a}
+
+  /* ---------- TAB MAPEL ---------- */
+  .tabs{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid #dbe3f0;
+        display:flex;gap:8px;padding:10px 16px;justify-content:center;flex-wrap:wrap;
+        box-shadow:0 2px 10px rgba(15,23,42,.06)}
+  .tab{border:1px solid #cbd5e1;background:#f8fafc;color:#1e3a8a;padding:8px 22px;
+       border-radius:999px;font-weight:700;cursor:pointer;font-size:14px;transition:.15s}
+  .tab:hover{background:#e2e8f0}
+  .tab.active{background:#2563eb;color:#fff;border-color:#2563eb;box-shadow:0 4px 12px rgba(37,99,235,.35)}
+
+  /* ---------- SOAL ---------- */
+  .panel{display:none;padding:20px 0 70px}
+  .panel.active{display:block}
+  .panel-head h2{margin:0 0 4px;font-size:18px;color:#1e3a8a}
+  .panel-head p{margin:0 0 14px;font-size:13px;color:#64748b}
+
+  .section-title{margin:26px 0 12px;font-size:15px;color:#1e3a8a;
+    border-left:5px solid #2563eb;padding-left:10px;text-transform:uppercase;letter-spacing:.4px}
+
+  .q{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:14px 16px;
+     margin-bottom:12px;transition:.15s;box-shadow:0 1px 3px rgba(15,23,42,.05)}
+  .q.correct{border-color:#22c55e;background:#f0fdf4}
+  .q.wrong{border-color:#ef4444;background:#fef2f2}
+
+  .q-head{display:flex;gap:10px;align-items:flex-start}
+  .num{flex:0 0 auto;width:28px;height:28px;border-radius:50%;background:#2563eb;color:#fff;
+       display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
+  .q-text{margin:2px 0 0;font-size:14.5px}
+
+  .opts{display:flex;flex-direction:column;gap:7px;margin-top:10px}
+  .opts-inline{flex-direction:row;gap:10px;flex-wrap:wrap}
+  .opt{display:flex;gap:9px;align-items:flex-start;padding:8px 11px;border:1px solid #e2e8f0;
+       border-radius:10px;cursor:pointer;font-size:14px;background:#fbfdff;transition:.12s}
+  .opt:hover{background:#eff6ff;border-color:#bfdbfe}
+  .opt input{margin:3px 0 0;accent-color:#2563eb;width:16px;height:16px;flex:0 0 auto;cursor:pointer}
+  .opt:has(input:checked){background:#dbeafe;border-color:#2563eb;font-weight:600}
+  .opt-bs{min-width:130px}
+  .opt input:disabled + span{color:#64748b}
+  .opt:has(input:disabled){cursor:not-allowed;opacity:.85}
+
+  .answer-input,.answer-area{width:100%;margin-top:10px;padding:10px 12px;font:inherit;font-size:14px;
+    border:1px solid #cbd5e1;border-radius:10px;background:#fbfdff;outline:none;resize:vertical}
+  .answer-input:focus,.answer-area:focus{border-color:#2563eb;box-shadow:0 0 0 3px rgba(37,99,235,.15)}
+  .answer-input:disabled,.answer-area:disabled{background:#f1f5f9;color:#475569}
+
+  .feedback{margin-top:10px;font-size:13.5px;display:none;padding:9px 12px;border-radius:9px}
+  .feedback.ok{display:block;background:#dcfce7;color:#166534;font-weight:700}
+  .feedback.no{display:block;background:#fee2e2;color:#991b1b}
+  .feedback.info{display:block;background:#e0e7ff;color:#1e3a8a;font-weight:400}
+
+  .actions{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap}
+  .btn{border:none;padding:12px 22px;border-radius:11px;font:inherit;font-weight:700;
+       cursor:pointer;font-size:14.5px;transition:.15s}
+  .btn.primary{background:#2563eb;color:#fff;box-shadow:0 6px 16px rgba(37,99,235,.3)}
+  .btn.primary:hover{background:#1d4ed8}
+  .btn.warn{background:#d97706;color:#fff;box-shadow:0 6px 16px rgba(217,119,6,.3)}
+  .btn.warn:hover{background:#b45309}
+  .btn.ghost{background:#fff;color:#334155;border:1px solid #cbd5e1}
+  .btn.ghost:hover{background:#f1f5f9}
+  .btn:disabled{opacity:.55;cursor:not-allowed;box-shadow:none}
+
+  /* ---------- SKOR & KUNCI ---------- */
+  .score{display:none;margin-top:16px;padding:18px;border-radius:14px;background:#0f172a;color:#e2e8f0;font-size:14.5px}
+  .score.show{display:block}
+  .score b.big{font-size:22px;color:#4ade80}
+  .score small{display:block;margin-top:6px;color:#94a3b8;font-weight:400;font-size:12.5px}
+  .kunci{margin-top:14px;background:#111c33;border-radius:10px;padding:10px 14px}
+  .kunci summary{cursor:pointer;font-weight:700;color:#93c5fd;font-size:13.5px}
+  .kunci ol{margin:10px 0 4px;padding-left:20px;font-size:13px;color:#cbd5e1}
+  .kunci li{margin:5px 0;line-height:1.5}
+  .kunci li .ok{color:#4ade80;font-weight:800}
+  .kunci li .no{color:#f87171;font-weight:800}
+  .kunci li .lbl{color:#94a3b8;font-weight:700}
+
+  @media(max-width:600px){
+    header.top h1{font-size:17px}
+    .q-text{font-size:14px}
+    .opt{font-size:13.5px}
+    .home > h2{font-size:19px}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <h1>Latihan Soal Asesmen Sumatif Akhir Semester Ganjil — Kelas VIII</h1>
+    <p>IPS &amp; PJOK · Kurikulum Merdeka · Tahun Pelajaran 2026/2027</p>
+  </div>
+</header>
+
+<!-- ================= HALAMAN PILIH PLATFORM ================= -->
+<div class="home" id="home">
+  <h2>Pilih platform pengerjaan</h2>
+  <p class="sub">Kedua platform memuat mapel <b>IPS</b> dan <b>PJOK</b>. Pilih salah satu sesuai kebutuhanmu.</p>
+
+  <div class="cards">
+    <div class="card p1">
+      <span class="tag">Platform 1</span>
+      <h3>Mode Latihan</h3>
+      <p>Kerjakan soal dengan pembahasan dan kunci yang langsung muncul di setiap nomor.</p>
+      <ul>
+        <li>Pembahasan per soal</li>
+        <li>Bisa diulang kapan saja (Reset)</li>
+        <li>Tanpa batas waktu</li>
+      </ul>
+      <div class="maps"><span>📘 IPS</span><span>🏃 PJOK</span></div>
+      <button data-platform="1">Masuk Platform 1 →</button>
+    </div>
+
+    <div class="card p2">
+      <span class="tag">Platform 2</span>
+      <h3>Mode Ujian</h3>
+      <p>Kerjakan seperti ujian sebenarnya. Jawaban dikunci saat dikumpulkan, kunci tampil di akhir.</p>
+      <ul>
+        <li>Timer 45 menit per mapel</li>
+        <li>Tanpa bocoran kunci selama ujian</li>
+        <li>Kunci &amp; skor muncul setelah dikumpulkan</li>
+      </ul>
+      <div class="maps"><span>📘 IPS</span><span>🏃 PJOK</span></div>
+      <button data-platform="2">Masuk Platform 2 →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= AREA SOAL ================= -->
+<div id="examArea" hidden>
+  <div class="exam-bar">
+    <div class="left">
+      <button class="btn-back" id="btnBack">← Ganti Platform</button>
+      <span class="platform-label p1" id="platformLabel">Platform 1 · Mode Latihan</span>
+    </div>
+    <span class="timer" id="timer" hidden>⏱ 45:00</span>
+  </div>
+
+  <nav class="tabs">
+    <button class="tab active" data-subject="ips">📘 IPS</button>
+    <button class="tab" data-subject="pjok">🏃 PJOK</button>
+  </nav>
+
+  <main class="wrap" id="app"></main>
+</div>
+
+<script>
+/* ============================================================
+   1. DATA SOAL
+   ============================================================ */
+const L = ['A','B','C','D'];
+const LABEL = { pg:'PG', bs:'B/S', match:'Jodoh', isian:'Isian', uraian:'Uraian' };
+
+const DATA = {
+  /* ------------------------- IPS ------------------------- */
+  ips: {
+    nama: "Ilmu Pengetahuan Sosial (IPS)",
+    desc: "Kegiatan ekonomi, pelaku ekonomi, pasar, lembaga keuangan, dan perdagangan internasional.",
+    sections: [
+      { type:"pg", title:"A. Pilihan Ganda", start:1, items:[
+        { q:"Kegiatan ekonomi adalah kegiatan untuk ....",
+          o:["memenuhi kebutuhan barang dan jasa","memperoleh kekuasaan","menjalankan ibadah","menjaga kesehatan"], k:0 },
+        { q:"Pak Rudi membeli sayur dari petani lalu mengantar ke pasar. Kegiatan Pak Rudi termasuk ....",
+          o:["Produksi","Distribusi","Konsumsi","Investasi"], k:1 },
+        { q:"Tujuan utama kegiatan distribusi adalah ....",
+          o:["Menyampaikan barang/jasa dari produsen ke konsumen","Menambah bahan baku","Mengurangi konsumsi","Menaikkan pajak"], k:0 },
+        { q:"Agen sembako menyalurkan barang dari produsen ke warung. Peran agen tersebut adalah ....",
+          o:["Konsumen","Distributor","Regulator","Investor"], k:1 },
+        { q:"Kemarau panjang menyebabkan panen gagal dan harga beras naik. Dampak perubahan iklim terhadap kegiatan ekonomi adalah ....",
+          o:["Meningkatkan produksi","Menurunkan produksi dan menaikkan harga","Menurunkan harga","Tidak berpengaruh"], k:1 },
+        { q:"Urutan tahapan kegiatan ekonomi yang benar adalah ....",
+          o:["Konsumsi–distribusi–produksi","Produksi–distribusi–konsumsi","Distribusi–konsumsi–produksi","Produksi–konsumsi–distribusi"], k:1 },
+        { q:"Rumah tangga menyediakan tenaga kerja bagi perusahaan. Peran rumah tangga tersebut adalah ....",
+          o:["Pengguna barang","Pemilik faktor produksi","Regulator","Importir"], k:1 },
+        { q:"Sumber penghasilan rumah tangga konsumen dari faktor produksi tenaga kerja adalah ....",
+          o:["Upah/gaji","Pajak","Devisa","Laba perusahaan"], k:0 },
+        { q:"Pemerintah membangun jalan dan pasar untuk memperlancar kegiatan ekonomi. Peran pemerintah tersebut adalah ....",
+          o:["Konsumen","Pelaku ekonomi/regulator","Importir","Distributor"], k:1 },
+        { q:"Manfaat perdagangan internasional bagi suatu negara adalah ....",
+          o:["Memperluas pasar produk","Menutup pasar dalam negeri","Mengurangi jenis barang","Melarang ekspor"], k:0 },
+        { q:"Harga adalah ....",
+          o:["Nilai tukar barang/jasa yang dinyatakan dalam uang","Jumlah barang di gudang","Pajak atas barang","Biaya iklan"], k:0 },
+        { q:"Faktor utama yang memengaruhi harga adalah ....",
+          o:["Permintaan dan penawaran","Cuaca dan iklan","Pajak dan subsidi","Merek dan warna"], k:0 },
+        { q:"Jika harga suatu barang naik, permintaan konsumen umumnya ....",
+          o:["Naik","Turun","Tetap","Hilang"], k:1 },
+        { q:"Fungsi utama pasar adalah ....",
+          o:["Mempertemukan penjual dan pembeli serta membentuk harga","Memproduksi barang","Menghapus uang","Menaikkan pajak"], k:0 },
+        { q:"Pedagang menawarkan barang langsung kepada pembeli di pasar. Fungsi pasar tersebut adalah ....",
+          o:["Distribusi","Produksi","Konsumsi","Investasi"], k:0 },
+        { q:"Perbedaan pasar tradisional dan pasar modern adalah ....",
+          o:["Pasar modern banyak menggunakan pembayaran nontunai","Pasar tradisional selalu nontunai","Pasar modern tidak memiliki harga","Pasar tradisional hanya online"], k:0 },
+        { q:"Ciri pasar konkret adalah ....",
+          o:["Barang dapat dilihat dan dipegang langsung","Transaksi hanya online","Barang bersifat abstrak","Tidak ada penjual"], k:0 },
+        { q:"Fungsi lembaga keuangan adalah ....",
+          o:["Menghimpun dan menyalurkan dana","Membangun jalan","Mengatur pajak","Memproduksi barang"], k:0 },
+        { q:"Contoh lembaga keuangan bukan bank adalah ....",
+          o:["Asuransi","Bank umum","Bank sentral","BPR"], k:0 },
+        { q:"Lembaga keuangan nonbank yang menyalurkan pinjaman adalah ....",
+          o:["Pegadaian","Bank umum","Bank sentral","Bank konvensional"], k:0 },
+        { q:"Manfaat lembaga keuangan bagi masyarakat adalah ....",
+          o:["Menyimpan uang dengan aman dan memperoleh pinjaman","Menghilangkan uang","Menaikkan harga","Melarang menabung"], k:0 },
+        { q:"Pak Andi membeli asuransi kebakaran untuk tokonya. Fungsi asuransi tersebut adalah ....",
+          o:["Mengalihkan risiko","Menambah risiko","Menghapus kebutuhan","Menghasilkan barang"], k:0 },
+        { q:"Perbedaan sistem harga pasar modern dan pasar tradisional adalah ....",
+          o:["Pasar modern memakai label harga, pasar tradisional sering tawar-menawar","Pasar tradisional selalu memakai label harga","Keduanya tidak memiliki harga","Pasar modern tidak ada harga"], k:0 },
+        { q:"Dampak ekonomi digital terhadap UMKM adalah ....",
+          o:["Memperluas pemasaran","Menutup usaha","Mengurangi pembeli","Melarang transaksi"], k:0 },
+        { q:"Jual beli saham dilakukan di ....",
+          o:["Pasar modal","Pasar barang","Pasar tenaga kerja","Pasar tradisional"], k:0 }
+      ]},
+
+      { type:"bs", title:"B. Benar – Salah (centang salah satu)", start:26, items:[
+        { q:"Konsumen berperan membeli barang/jasa, sedangkan produsen menghasilkan barang/jasa.", k:"B" },
+        { q:"Bea masuk dikenakan pada barang impor, sedangkan bea keluar dikenakan pada barang ekspor.", k:"B" },
+        { q:"Bank dan asuransi termasuk lembaga keuangan bank.", k:"S" },
+        { q:"Tujuan perdagangan internasional antara lain memperoleh barang yang tidak diproduksi dalam negeri.", k:"B" },
+        { q:"Rumah tangga konsumen hanya berperan sebagai pengguna barang/jasa dan tidak menyediakan faktor produksi.", k:"S" }
+      ]},
+
+      { type:"match", title:"C. Menjodohkan (centang satu jawaban)", start:31, items:[
+        { q:"Pedagang mengantar beras ke pasar. Kegiatan tersebut termasuk ....",
+          o:["Produksi","Distribusi","Konsumsi","Investasi"], k:1 },
+        { q:"Pasar yang memperjualbelikan tenaga kerja adalah ....",
+          o:["Pasar barang","Pasar faktor produksi","Pasar modal","Pasar abstrak"], k:1 },
+        { q:"Kegiatan membeli barang dari luar negeri disebut ....",
+          o:["Ekspor","Impor","Devisa","Bea"], k:1 },
+        { q:"Pelaku ekonomi yang memasukkan barang dari luar negeri disebut ....",
+          o:["Eksportir","Importir","Konsumen","Regulator"], k:1 },
+        { q:"Devisa dalam perdagangan internasional berarti ....",
+          o:["Valuta asing","Pajak barang","Barang ekspor","Pinjaman bank"], k:0 }
+      ]},
+
+      { type:"isian", title:"D. Isian Singkat", start:36, items:[
+        { q:"Pak Budi menanam jagung di sawah. Kegiatan ekonomi yang dilakukan Pak Budi adalah ....",
+          a:["produksi"] },
+        { q:"Bu Sari membeli beras di warung untuk kebutuhan keluarga. Peran Bu Sari dalam kegiatan ekonomi adalah ....",
+          a:["konsumen"] },
+        { q:"Pasar tempat penjual dan pembeli bertemu langsung dan barangnya dapat dipegang disebut pasar ....",
+          a:["konkret","konkrit","nyata"] },
+        { q:"Salah satu dampak positif perdagangan internasional terhadap perekonomian negara adalah ....",
+          a:["memperluas pasar","menambah devisa","meningkatkan devisa","devisa"] },
+        { q:"Neraca perdagangan disebut surplus apabila ....",
+          a:["ekspor lebih besar","ekspor melebihi impor","ekspor > impor","nilai ekspor lebih besar"] }
+      ]},
+
+      { type:"uraian", title:"E. Uraian", start:41, items:[
+        { q:"Berikan contoh aktivitas kegiatan ekonomi dari petani, pedagang, dan konsumen dalam kehidupan sehari-hari.",
+          a:"Petani menanam padi (produksi) → pedagang mengantar/menjual beras ke pasar (distribusi) → konsumen membeli dan memasak beras untuk dimakan (konsumsi)." },
+        { q:"Bedakan peran rumah tangga produsen dan rumah tangga konsumen dalam kegiatan ekonomi.",
+          a:"Rumah tangga produsen menghasilkan barang/jasa dan menggunakan faktor produksi; rumah tangga konsumen menggunakan barang/jasa serta menyediakan faktor produksi seperti tenaga kerja dan modal." },
+        { q:"Sebutkan dan jelaskan fungsi tiga lembaga keuangan bukan bank di Indonesia.",
+          a:"(1) Asuransi: mengalihkan/mengelola risiko. (2) Pegadaian: menyalurkan pinjaman dengan jaminan barang. (3) Koperasi simpan pinjam: menghimpun dan menyalurkan dana anggota. (Bisa juga: leasing, dana pensiun.)" },
+        { q:"Analisislah cara agar pelaku ekonomi tradisional dapat bertahan dalam era digitalisasi ekonomi.",
+          a:"Memanfaatkan media sosial/marketplace untuk pemasaran, pembayaran digital/QRIS, pencatatan keuangan digital, menjaga kualitas produk, dan promosi online." },
+        { q:"Bedakan pasar konkret dan pasar abstrak.",
+          a:"Pasar konkret: penjual dan pembeli bertemu langsung, barang dapat dilihat/dipegang. Pasar abstrak: transaksi tidak selalu bertemu langsung dan barangnya sering tidak ada di tempat, contohnya pasar modal/saham." }
+      ]}
+    ]
+  },
+
+  /* ------------------------- PJOK ------------------------- */
+  pjok: {
+    nama: "Pendidikan Jasmani, Olahraga & Kesehatan (PJOK)",
+    desc: "Sepak bola, bola basket, bola voli, tenis meja, rounders, lompat jauh, dan pencak silat.",
+    sections: [
+      { type:"pg", title:"A. Pilihan Ganda (Sepak Bola, Basket, Voli)", start:1, items:[
+        { q:"Urutan kombinasi teknik dasar sepak bola hingga mencetak gol adalah ....",
+          o:["Mengontrol–menggiring–menendang","Menendang–mengontrol–menggiring","Menggiring–menendang–mengontrol","Mengontrol–menendang–menggiring"], k:0 },
+        { q:"Peran kombinasi gerakan mengontrol, menggiring, dan menendang bola dalam membangun serangan adalah ....",
+          o:["Menjaga penguasaan bola dan menciptakan peluang","Memperlambat permainan","Menghindari gol","Mengganti posisi pemain"], k:0 },
+        { q:"Setelah menerima umpan, tindakan paling tepat untuk memulai serangan adalah ....",
+          o:["Mengontrol lalu menggiring/menendang","Langsung menendang ke gawang sendiri","Berhenti di tempat","Memegang bola dengan tangan"], k:0 },
+        { q:"Teknik mengoper bola jarak pendek (short pass) paling tepat menggunakan bagian kaki ....",
+          o:["Dalam","Tumit","Ujung kaki","Lutut"], k:0 },
+        { q:"Dalam situasi pertandingan, operan jarak jauh (long pass) atau melambungkan bola paling efektif menggunakan ....",
+          o:["Punggung kaki","Tumit","Lutut","Telapak kaki"], k:0 },
+        { q:"Peragaan menendang bola dengan perkenaan di punggung kaki untuk tembakan keras menunjukkan teknik ....",
+          o:["Tendangan punggung kaki","Tendangan kaki dalam","Tendangan tumit","Tendangan samping"], k:0 },
+        { q:"Menahan bola dengan cara kaki ditarik ke belakang mengikuti arah laju bola bertujuan ....",
+          o:["Meredam laju bola","Mempercepat bola","Menendang jauh","Menggiring bola"], k:0 },
+        { q:"Saat menggiring bola dengan kaki bagian dalam, posisi pergelangan kaki yang benar adalah ....",
+          o:["Diputar/dikunci ke dalam","Bebas rileks","Ditekuk ke luar","Ditekuk ke belakang"], k:0 },
+        { q:"Posisi kedua lengan saat persiapan menggiring bola adalah ....",
+          o:["Rileks di samping badan untuk menjaga keseimbangan","Diangkat tinggi ke atas","Dilipat di depan dada","Di belakang badan"], k:0 },
+        { q:"Dorongan bola saat menggiring dengan kaki bagian dalam menghasilkan bola ....",
+          o:["Dekat kaki dan bergulir ke depan secara terkontrol","Jauh ke samping","Ke belakang","Ke atas"], k:0 },
+        { q:"Penerapan variasi teknik dasar passing berdasarkan situasi taktis yang tepat adalah ....",
+          o:["Chest pass ke rekan yang berada di posisi terbuka","Menembak dari tengah lapangan","Menggiring terus tanpa oper","Pivot terus-menerus"], k:0 },
+        { q:"Dalam situasi fast break menghadapi pemain bertahan tinggi, umpan yang paling efektif adalah ....",
+          o:["Bounce pass","Tembakan jauh","Dribble lama","Hand-off"], k:0 },
+        { q:"Umpan panjang cepat ke pemain yang berlari menuju ring sebaiknya menggunakan ....",
+          o:["Baseball/overhead pass","Bounce pass","Chest pass pendek","Hand-off"], k:0 },
+        { q:"Data: Pemain A melakukan 2 tembakan tiga poin dan 3 tembakan dua poin. Total poin Pemain A adalah ....",
+          o:["10","11","12","13"], k:2 },
+        { q:"Jika Pemain B memperoleh 11 poin dan Pemain C memperoleh 11 poin, pencetak poin terbanyak adalah ....",
+          o:["Pemain A","Pemain B","Pemain C","Pemain B dan C"], k:0 },
+        { q:"Jika lawan bertubuh tinggi dan jalur operan mendatar terhalang, umpan yang paling tepat adalah ....",
+          o:["Bounce pass","Chest pass","Overhead pass","Tembakan"], k:0 },
+        { q:"Arah pandangan mata pada akhir gerakan menggiring bola basket sebaiknya ....",
+          o:["Ke depan/lapangan","Terus ke bola","Ke lantai","Ke wasit"], k:0 },
+        { q:"Pemain terdesak setelah berhenti dribble. Gerakan kombinasi penyelamatan agar tidak melanggar aturan travelling adalah ....",
+          o:["Pivot","Travelling","Double dribble","Jump ball"], k:0 },
+        { q:"Pemain melangkahkan kaki tiga kali tanpa memantulkan bola saat menguasai bola. Jenis pelanggaran tersebut adalah ....",
+          o:["Travelling","Double dribble","Foul","Offside"], k:0 },
+        { q:"Saat menerima servis keras dalam bola voli, kombinasi passing bawah yang tepat diarahkan ke ....",
+          o:["Setter","Net","Lawan","Wasit"], k:0 },
+        { q:"Setter berada tepat di bawah pantulan bola cepat setinggi dahi. Teknik lanjutan yang paling tepat adalah ....",
+          o:["Passing atas","Passing bawah","Blok","Smash"], k:0 },
+        { q:"Pola permainan bola voli modern memaksimalkan kuota 3 kali sentuhan karena ....",
+          o:["Dapat mengatur serangan dan menjaga kestabilan bola","Mempercepat kekalahan","Melanggar aturan","Mengurangi jumlah pemain"], k:0 },
+        { q:"Bola servis lawan jatuh di antara dua pemain karena saling menunggu. Bentuk komunikasi dan pembagian tugas paling efektif adalah ....",
+          o:["Menyebut \"saya!\" dan membagi area tanggung jawab","Diam saja","Saling menunggu","Keduanya memukul bersamaan"], k:0 },
+        { q:"Latihan passing berpasangan terputus. Kesalahan teknis utama yang mungkin terjadi adalah ....",
+          o:["Posisi tubuh dan perkenaan bola tidak tepat","Bola terlalu bagus","Net terlalu tinggi","Lapangan terlalu sempit"], k:0 },
+        { q:"Saat menerima operan bola rendah, penyesuaian posisi tubuh dan teknik yang tepat adalah ....",
+          o:["Menekuk lutut, merendahkan badan, passing bawah","Berdiri tegak","Passing atas tinggi","Langsung smash"], k:0 },
+        { q:"Prinsip utama pertahanan baris belakang (back row defense) adalah ....",
+          o:["Menjaga keseimbangan posisi dan pergeseran pemain (coverage & overlap)","Semua pemain mengejar bola","Setter menjadi libero","Spiker bertahan sendiri"], k:0 },
+        { q:"Saat transisi dari bertahan ke serangan dan bola pertama melambung di udara, peran serta posisi paling tepat adalah ....",
+          o:["Setter mengambil bola kedua, spiker bersiap menyerang","Spiker mengambil bola pertama","Semua pemain diam","Libero melakukan smash"], k:0 }
+      ]},
+
+      { type:"bs", title:"B. Benar – Salah (Tenis Meja) — centang salah satu", start:1, items:[
+        { q:"Pegangan shakehand memudahkan peralihan pukulan forehand dan backhand.", k:"B" },
+        { q:"Berdiri tegak dengan lutut terkunci adalah stance ideal saat menerima servis.", k:"S" },
+        { q:"Footwork yang lincah membantu mengatur posisi tubuh pada jarak ideal sebelum memukul bola.", k:"B" },
+        { q:"Saat backhand push, bola boleh dikenai di belakang punggung agar putaran lebih kuat.", k:"S" },
+        { q:"Servis tenis meja dilakukan dengan melambungkan bola dari telapak tangan terbuka, bola memantul di meja sendiri lalu melewati net.", k:"B" }
+      ]},
+
+      { type:"match", title:"C. Menjodohkan (Rounders) — centang satu jawaban", start:1, items:[
+        { q:"Pukulan melambung tinggi ke area outfield disebut ....",
+          o:["Fly ball","Tag out","Roll","Catch"], k:0 },
+        { q:"Lemparan rendah sejajar permukaan tanah disebut ....",
+          o:["Lemparan bawah/roll","Fly ball","Tag out","Home run"], k:0 },
+        { q:"Mematikan pelari dengan menyentuhkan bola ke tubuh pelari disebut ....",
+          o:["Tag out","Strike","Home run","Catch"], k:0 },
+        { q:"Telapak tangan membentuk mangkuk di atas kepala untuk menerima bola melambung disebut ....",
+          o:["Menangkap bola tinggi (catch fly ball)","Tag out","Roll","Batting"], k:0 },
+        { q:"Pemukul berlari cepat menuju base setelah memukul bola disebut ....",
+          o:["Baserunning","Pitching","Catching","Tagging"], k:0 }
+      ]},
+
+      { type:"isian", title:"D. Isian Singkat (Lompat Jauh)", start:1, items:[
+        { q:"Kecepatan lari pada 3–4 langkah terakhir sebelum papan tumpu harus ....",
+          a:["maksimal","maksimum","cepat","tercepat"] },
+        { q:"Arah momentum gaya dorong yang dihasilkan saat menumpu adalah ....",
+          a:["depan","ke depan","atas","depan atas"] },
+        { q:"Tolakan lompat jauh dilakukan dengan ....",
+          a:["satu kaki","kaki terkuat","satu kaki terkuat"] },
+        { q:"Saat kedua kaki menyentuh pasir di bak pendaratan, posisi lutut yang tepat adalah ....",
+          a:["ditekuk","menekuk","ditekuk untuk meredam","ditekuk untuk meredam benturan"] },
+        { q:"Gaya lompat jauh dengan posisi badan melenting ke belakang, lengan terangkat, dan dada dibusungkan disebut ....",
+          a:["menggantung","gaya menggantung","hang style","schnepper"] }
+      ]},
+
+      { type:"uraian", title:"E. Uraian (Pencak Silat)", start:1, items:[
+        { q:"Jelaskan perbedaan fungsi kuda-kuda dan sikap pasang, serta sebutkan 2 contoh variasinya.",
+          a:"Kuda-kuda = fondasi keseimbangan tubuh; sikap pasang = sikap siap siaga menghadapi lawan. Contoh kuda-kuda: depan, samping, belakang. Contoh sikap pasang: atas, tengah, bawah." },
+        { q:"Sebutkan dan jelaskan 3 jenis variasi pola langkah dalam pencak silat.",
+          a:"(1) Pola langkah lurus: maju/mundur. (2) Pola langkah zig-zag: menghindar ke samping. (3) Pola langkah huruf U/S: mengelabui lawan. Semua berfungsi mengatur posisi dan mengecoh lawan." },
+        { q:"Jelaskan 2 variasi pukulan dan 2 variasi tendangan dalam pencak silat.",
+          a:"Pukulan: pukulan lurus dan pukulan samping. Tendangan: tendangan lurus dan tendangan sabit/T." },
+        { q:"Bedakan mekanisme tubuh antara tangkisan dan elakan saat menghadapi serangan pukulan lurus lawan.",
+          a:"Tangkisan menahan/membendung serangan dengan kontak terkontrol; elakan menghindari serangan tanpa kontak langsung dengan memindahkan posisi tubuh." },
+        { q:"Jelaskan 2 alasan utama perlunya mengontrol tenaga dan menjaga keseimbangan tubuh dalam latihan berpasangan.",
+          a:"(1) Agar tidak melukai pasangan. (2) Agar gerakan tetap terkontrol, efektif, dan tubuh tidak mudah jatuh/kehilangan keseimbangan." }
+      ]}
+    ]
+  }
+};
+
+/* ============================================================
+   2. UTIL
+   ============================================================ */
+const esc = s => String(s)
+  .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+  .replace(/"/g,'&quot;');
+
+const norm = s => (s || '').toLowerCase()
+  .replace(/[^a-z0-9\s]/g, ' ')
+  .replace(/\s+/g, ' ')
+  .trim();
+
+/* ============================================================
+   3. STATE
+   ============================================================ */
+const state = { platform:null, subject:'ips' };
+const DURASI = 45 * 60; // 45 menit
+const timers = {
+  ips : { left:DURASI, id:null, submitted:false },
+  pjok: { left:DURASI, id:null, submitted:false }
+};
+
+/* ============================================================
+   4. RENDER SOAL
+   ============================================================ */
+function renderPanel(key){
+  const d = DATA[key];
+  const mode = state.platform;             // 1 = latihan, 2 = ujian
+  let h = `<section class="panel" data-key="${key}" id="panel-${key}">`;
+  h += `<div class="panel-head"><h2>${esc(d.nama)}</h2><p>${esc(d.desc)}</p></div>`;
+
+  d.sections.forEach(sec => {
+    h += `<h3 class="section-title">${esc(sec.title)}</h3>`;
+    sec.items.forEach((it, i) => {
+      const no = sec.start + i;
+      const id = `${key}-${sec.type}-${i}`;
+      h += `<div class="q" id="q-${id}">`;
+      h += `<div class="q-head"><span class="num">${no}</span><p class="q-text">${esc(it.q)}</p></div>`;
+
+      if (sec.type === 'pg' || sec.type === 'match'){
+        h += `<div class="opts">`;
+        it.o.forEach((o, j) => {
+          const type = sec.type === 'pg' ? 'radio' : 'checkbox';
+          h += `<label class="opt">
+                  <input type="${type}" class="chk-group" name="${id}" value="${j}">
+                  <span><b>${L[j]}.</b> ${esc(o)}</span>
+                </label>`;
+        });
+        h += `</div>`;
+      }
+      else if (sec.type === 'bs'){
+        h += `<div class="opts opts-inline">`;
+        [['B','Benar'],['S','Salah']].forEach(([v, lbl]) => {
+          h += `<label class="opt opt-bs">
+                  <input type="checkbox" class="chk-group" name="${id}" value="${v}">
+                  <span>${lbl}</span>
+                </label>`;
+        });
+        h += `</div>`;
+      }
+      else if (sec.type === 'isian'){
+        h += `<input type="text" class="answer-input" data-id="${id}"
+                placeholder="Tulis jawaban singkat…" autocomplete="off">`;
+      }
+      else if (sec.type === 'uraian'){
+        h += `<textarea class="answer-area" data-id="${id}" rows="4"
+                placeholder="Tulis jawaban uraian…"></textarea>`;
+      }
+
+      h += `<div class="feedback"></div></div>`;
+    });
+  });
+
+  if (mode === 1){
+    h += `<div class="actions">
+            <button class="btn primary" data-check="${key}">✔ Periksa Jawaban</button>
+            <button class="btn ghost" data-reset="${key}">↺ Reset</button>
+          </div>`;
+  } else {
+    h += `<div class="actions">
+            <button class="btn warn" data-submit="${key}">📤 Kumpulkan Jawaban</button>
+          </div>`;
+  }
+
+  h += `<div class="score" id="score-${key}"></div>`;
+  h += `</section>`;
+  return h;
+}
+
+function buildPanels(){
+  document.getElementById('app').innerHTML =
+    Object.keys(DATA).map(renderPanel).join('');
+}
+
+/* ============================================================
+   5. MASUK / KELUAR PLATFORM
+   ============================================================ */
+function resetSemuaTimer(){
+  Object.keys(timers).forEach(k => {
+    if (timers[k].id) clearInterval(timers[k].id);
+    timers[k] = { left:DURASI, id:null, submitted:false };
+  });
+}
+
+function masukPlatform(p){
+  state.platform = p;
+  state.subject  = 'ips';
+  resetSemuaTimer();
+
+  document.getElementById('home').hidden = true;
+  document.getElementById('examArea').hidden = false;
+
+  const lbl = document.getElementById('platformLabel');
+  lbl.textContent = p === 1 ? 'Platform 1 · Mode Latihan' : 'Platform 2 · Mode Ujian';
+  lbl.className = 'platform-label ' + (p === 1 ? 'p1' : 'p2');
+
+  buildPanels();
+  pindahMapel('ips');
+  window.scrollTo({ top:0, behavior:'smooth' });
+}
+
+function keluarPlatform(){
+  resetSemuaTimer();
+  document.getElementById('examArea').hidden = true;
+  document.getElementById('home').hidden = false;
+  state.platform = null;
+  window.scrollTo({ top:0, behavior:'smooth' });
+}
+
+document.querySelectorAll('[data-platform]').forEach(btn => {
+  btn.addEventListener('click', () => masukPlatform(Number(btn.dataset.platform)));
+});
+document.getElementById('btnBack').addEventListener('click', keluarPlatform);
+
+/* ============================================================
+   6. PINDAH MAPEL + TIMER
+   ============================================================ */
+function pindahMapel(sub){
+  state.subject = sub;
+
+  document.querySelectorAll('.tab').forEach(t =>
+    t.classList.toggle('active', t.dataset.subject === sub));
+  document.querySelectorAll('.panel').forEach(p =>
+    p.classList.toggle('active', p.dataset.key === sub));
+
+  if (state.platform === 2){
+    Object.keys(timers).forEach(k => { if (k !== sub) stopTimer(k); });
+    startTimer(sub);
+  }
+  updateTimerUI();
+}
+
+document.querySelectorAll('.tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    pindahMapel(tab.dataset.subject);
+    window.scrollTo({ top:0, behavior:'smooth' });
+  });
+});
+
+function startTimer(sub){
+  const t = timers[sub];
+  if (t.submitted || t.id) return;
+  t.id = setInterval(() => {
+    t.left--;
+    if (t.left <= 0){
+      t.left = 0;
+      stopTimer(sub);
+      updateTimerUI();
+      kumpulkan(sub, true);   // waktu habis → otomatis kumpul
+      return;
+    }
+    updateTimerUI();
+  }, 1000);
+}
+
+function stopTimer(sub){
+  const t = timers[sub];
+  if (t.id){ clearInterval(t.id); t.id = null; }
+}
+
+function updateTimerUI(){
+  const el = document.getElementById('timer');
+  if (state.platform !== 2){ el.hidden = true; return; }
+
+  el.hidden = false;
+  const t = timers[state.subject];
+  if (t.submitted){
+    el.textContent = '✔ Terkumpul';
+    el.classList.remove('danger');
+    return;
+  }
+  const m = String(Math.floor(t.left / 60)).padStart(2,'0');
+  const s = String(t.left % 60).padStart(2,'0');
+  el.textContent = `⏱ ${m}:${s}`;
+  el.classList.toggle('danger', t.left <= 300);
+}
+
+/* ============================================================
+   7. CHECKBOX "SATU PILIHAN" (B/S & Menjodohkan)
+   ============================================================ */
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (t.classList.contains('chk-group') && t.checked){
+    document.querySelectorAll(`input[name="${t.name}"]`).forEach(o => {
+      if (o !== t) o.checked = false;
+    });
+  }
+});
+
+/* ============================================================
+   8. PLATFORM 1 — PERIKSA JAWABAN (pembahasan per soal)
+   ============================================================ */
+function periksaLatihan(key){
+  const d = DATA[key];
+  const panel = document.getElementById('panel-' + key);
+  let benar = 0, total = 0;
+
+  d.sections.forEach(sec => {
+    sec.items.forEach((it, i) => {
+      const id  = `${key}-${sec.type}-${i}`;
+      const box = panel.querySelector('#q-' + id);
+      const fb  = box.querySelector('.feedback');
+      box.classList.remove('correct','wrong');
+      fb.className = 'feedback';
+      fb.innerHTML = '';
+
+      if (sec.type === 'pg' || sec.type === 'match'){
+        total++;
+        const sel = box.querySelector('input:checked');
+        const val = sel ? Number(sel.value) : null;
+        if (val === it.k){
+          benar++;
+          box.classList.add('correct');
+          fb.className = 'feedback ok';
+          fb.innerHTML = '✔ Benar';
+        } else {
+          box.classList.add('wrong');
+          fb.className = 'feedback no';
+          fb.innerHTML = `✘ Belum tepat. Jawaban benar: <b>${L[it.k]}. ${esc(it.o[it.k])}</b>`;
+        }
+      }
+      else if (sec.type === 'bs'){
+        total++;
+        const sel = box.querySelector('input:checked');
+        const val = sel ? sel.value : null;
+        if (val === it.k){
+          benar++;
+          box.classList.add('correct');
+          fb.className = 'feedback ok';
+          fb.innerHTML = '✔ Benar';
+        } else {
+          box.classList.add('wrong');
+          fb.className = 'feedback no';
+          fb.innerHTML = `✘ Belum tepat. Jawaban benar: <b>${it.k === 'B' ? 'Benar' : 'Salah'}</b>`;
+        }
+      }
+      else if (sec.type === 'isian'){
+        total++;
+        const inp = box.querySelector('.answer-input');
+        const ans = norm(inp.value);
+        const ok  = ans.length > 0 && it.a.some(k => ans.includes(norm(k)));
+        if (ok){
+          benar++;
+          box.classList.add('correct');
+          fb.className = 'feedback ok';
+          fb.innerHTML = '✔ Benar';
+        } else {
+          box.classList.add('wrong');
+          fb.className = 'feedback no';
+          fb.innerHTML = `✘ Belum tepat. Contoh jawaban: <b>${esc(it.a[0])}</b>`;
+        }
+      }
+      else if (sec.type === 'uraian'){
+        fb.className = 'feedback info';
+        fb.innerHTML = `<b>Rambu-rambu jawaban:</b><br>${esc(it.a)}`;
+      }
+    });
+  });
+
+  const pct = total ? Math.round(benar / total * 100) : 0;
+  const box = document.getElementById('score-' + key);
+  box.classList.add('show');
+  box.innerHTML =
+    `Skor otomatis: <b class="big">${benar}</b> / ${total} soal &nbsp;(<b>${pct}%</b>)
+     <small>Perhitungan mencakup Pilihan Ganda, Benar–Salah, Menjodohkan, dan Isian Singkat.
+     Soal uraian dinilai mandiri melalui rambu-rambu jawaban.</small>`;
+
+  box.scrollIntoView({ behavior:'smooth', block:'center' });
+}
+
+/* ============================================================
+   9. PLATFORM 2 — KUMPULKAN (kunci di akhir)
+   ============================================================ */
+function kumpulkan(key, otomatis){
+  const t = timers[key];
+  if (t.submitted) return;
+  t.submitted = true;
+  stopTimer(key);
+
+  const d = DATA[key];
+  const panel = document.getElementById('panel-' + key);
+  let benar = 0, total = 0;
+  const rows = [];
+
+  d.sections.forEach(sec => {
+    sec.items.forEach((it, i) => {
+      const id  = `${key}-${sec.type}-${i}`;
+      const box = panel.querySelector('#q-' + id);
+      const no  = sec.start + i;
+      box.classList.remove('correct','wrong');
+
+      /* kunci semua input */
+      box.querySelectorAll('input,textarea').forEach(el => el.disabled = true);
+
+      if (sec.type === 'pg' || sec.type === 'match'){
+        total++;
+        const sel = box.querySelector('input:checked');
+        const ok  = sel && Number(sel.value) === it.k;
+        if (ok) benar++;
+        box.classList.add(ok ? 'correct' : 'wrong');
+        rows.push({ no, tipe:LABEL[sec.type], ok,
+                    kunci:`${L[it.k]}. ${esc(it.o[it.k])}` });
+      }
+      else if (sec.type === 'bs'){
+        total++;
+        const sel = box.querySelector('input:checked');
+        const ok  = sel && sel.value === it.k;
+        if (ok) benar++;
+        box.classList.add(ok ? 'correct' : 'wrong');
+        rows.push({ no, tipe:LABEL[sec.type], ok,
+                    kunci: it.k === 'B' ? 'Benar' : 'Salah' });
+      }
+      else if (sec.type === 'isian'){
+        total++;
+        const inp = box.querySelector('.answer-input');
+        const ans = norm(inp.value);
+        const ok  = ans.length > 0 && it.a.some(k => ans.includes(norm(k)));
+        if (ok) benar++;
+        box.classList.add(ok ? 'correct' : 'wrong');
+        rows.push({ no, tipe:LABEL[sec.type], ok,
+                    kunci: esc(it.a[0]) });
+      }
+      else if (sec.type === 'uraian'){
+        rows.push({ no, tipe:LABEL[sec.type], ok:null,
+                    kunci: esc(it.a) });
+      }
+    });
+  });
+
+  const pct = total ? Math.round(benar / total * 100) : 0;
+
+  const daftarKunci = rows.map(r => {
+    const mark = r.ok === null ? '•' : (r.ok ? '<span class="ok">✔</span>' : '<span class="no">✘</span>');
+    return `<li>${mark} <span class="lbl">${r.tipe} No ${r.no}:</span> ${r.kunci}</li>`;
+  }).join('');
+
+  const box = document.getElementById('score-' + key);
+  box.classList.add('show');
+  box.innerHTML =
+    `${otomatis ? '⏰ <b>Waktu habis — jawaban otomatis dikumpulkan.</b><br>' : ''}
+     Hasil: <b class="big">${benar}</b> / ${total} soal &nbsp;(<b>${pct}%</b>)
+     <small>Soal uraian tidak masuk skor otomatis — bandingkan jawabanmu dengan rambu-rambu di bawah.</small>
+     <details class="kunci" ${otomatis ? 'open' : ''}>
+       <summary>Lihat kunci jawaban &amp; rambu-rambu</summary>
+       <ol>${daftarKunci}</ol>
+     </details>`;
+
+  updateTimerUI();
+  box.scrollIntoView({ behavior:'smooth', block:'center' });
+}
+
+/* ============================================================
+   10. RESET (hanya Platform 1)
+   ============================================================ */
+function resetPanel(key){
+  const panel = document.getElementById('panel-' + key);
+
+  panel.querySelectorAll('input[type="radio"], input[type="checkbox"]')
+       .forEach(el => el.checked = false);
+  panel.querySelectorAll('.answer-input, .answer-area')
+       .forEach(el => el.value = '');
+  panel.querySelectorAll('.q').forEach(el => el.classList.remove('correct','wrong'));
+  panel.querySelectorAll('.feedback').forEach(el => {
+    el.className = 'feedback';
+    el.innerHTML = '';
+  });
+
+  const box = document.getElementById('score-' + key);
+  box.classList.remove('show');
+  box.innerHTML = '';
+
+  window.scrollTo({ top:0, behavior:'smooth' });
+}
+
+/* ============================================================
+   11. EVENT TOMBOL
+   ============================================================ */
+document.addEventListener('click', e => {
+  const c = e.target.closest('[data-check]');
+  if (c){ periksaLatihan(c.dataset.check); return; }
+
+  const s = e.target.closest('[data-submit]');
+  if (s){ kumpulkan(s.dataset.submit, false); return; }
+
+  const r = e.target.closest('[data-reset]');
+  if (r){ resetPanel(r.dataset.reset); }
+});
+</script>
+</body>
+</html>
