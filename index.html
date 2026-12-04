@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Latihan Soal SAS Ganjil Kelas VIII — IPS &amp; PJOK</title>
+<title>Latihan Soal SAS Ganjil Kelas VIII — IPS, PJOK & PAK</title>
 <style>
   *{box-sizing:border-box}
   body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
@@ -11,12 +11,10 @@
   .wrap{max-width:900px;margin:0 auto;padding:0 16px}
   [hidden]{display:none !important}
 
-  /* ---------- HEADER ---------- */
   header.top{background:linear-gradient(135deg,#1e3a8a,#2563eb);color:#fff;padding:24px 0}
   header.top h1{margin:0;font-size:20px}
   header.top p{margin:6px 0 0;font-size:13px;opacity:.92}
 
-  /* ---------- HOME / PILIH PLATFORM ---------- */
   .home{max-width:1020px;margin:0 auto;padding:30px 16px 70px}
   .home > h2{font-size:22px;margin:0 0 6px;color:#1e3a8a}
   .home > p.sub{margin:0 0 22px;color:#64748b;font-size:14px}
@@ -30,6 +28,7 @@
              text-transform:uppercase;padding:5px 12px;border-radius:999px}
   .card.p1 .tag{background:#dbeafe;color:#1e40af}
   .card.p2 .tag{background:#fef3c7;color:#92400e}
+  .card.pm .tag{background:#cffafe;color:#155e75}
   .card h3{margin:0;font-size:19px;color:#0f172a}
   .card p{margin:0;font-size:13.8px;color:#475569}
   .card ul{margin:2px 0 6px;padding-left:18px;font-size:13.4px;color:#334155}
@@ -43,31 +42,34 @@
   .card.p1 button:hover{background:#1d4ed8}
   .card.p2 button{background:#d97706;box-shadow:0 6px 16px rgba(217,119,6,.32)}
   .card.p2 button:hover{background:#b45309}
+  .card.pm button{background:#0891b2;box-shadow:0 6px 16px rgba(8,145,178,.32)}
+  .card.pm button:hover{background:#0e7490}
 
-  /* ---------- BAR DI ATAS SOAL ---------- */
   .exam-bar{background:#0f172a;color:#e2e8f0;padding:10px 16px;
             display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}
-  .exam-bar .left{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .exam-bar .left{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
   .platform-label{font-size:13px;font-weight:800;padding:5px 12px;border-radius:999px}
   .platform-label.p1{background:#1d4ed8;color:#fff}
   .platform-label.p2{background:#b45309;color:#fff}
+  .platform-label.pm{background:#0891b2;color:#fff}
   .btn-back{background:transparent;border:1px solid #475569;color:#cbd5e1;font:inherit;
             font-size:13px;font-weight:700;padding:7px 14px;border-radius:9px;cursor:pointer;transition:.15s}
   .btn-back:hover{background:#1e293b;color:#fff}
+  .btn-materi{background:#0891b2;border:none;color:#fff;font:inherit;
+              font-size:13px;font-weight:800;padding:8px 14px;border-radius:9px;cursor:pointer;transition:.15s}
+  .btn-materi:hover{background:#0e7490}
   .timer{font-size:14px;font-weight:800;background:#1e293b;color:#4ade80;
          padding:6px 14px;border-radius:999px;font-variant-numeric:tabular-nums}
   .timer.danger{color:#f87171;background:#450a0a}
 
-  /* ---------- TAB MAPEL ---------- */
   .tabs{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid #dbe3f0;
         display:flex;gap:8px;padding:10px 16px;justify-content:center;flex-wrap:wrap;
         box-shadow:0 2px 10px rgba(15,23,42,.06)}
-  .tab{border:1px solid #cbd5e1;background:#f8fafc;color:#1e3a8a;padding:8px 22px;
+  .tab{border:1px solid #cbd5e1;background:#f8fafc;color:#1e3a8a;padding:8px 20px;
        border-radius:999px;font-weight:700;cursor:pointer;font-size:14px;transition:.15s}
   .tab:hover{background:#e2e8f0}
   .tab.active{background:#2563eb;color:#fff;border-color:#2563eb;box-shadow:0 4px 12px rgba(37,99,235,.35)}
 
-  /* ---------- SOAL ---------- */
   .panel{display:none;padding:20px 0 70px}
   .panel.active{display:block}
   .panel-head h2{margin:0 0 4px;font-size:18px;color:#1e3a8a}
@@ -94,7 +96,6 @@
   .opt input{margin:3px 0 0;accent-color:#2563eb;width:16px;height:16px;flex:0 0 auto;cursor:pointer}
   .opt:has(input:checked){background:#dbeafe;border-color:#2563eb;font-weight:600}
   .opt-bs{min-width:130px}
-  .opt input:disabled + span{color:#64748b}
   .opt:has(input:disabled){cursor:not-allowed;opacity:.85}
 
   .answer-input,.answer-area{width:100%;margin-top:10px;padding:10px 12px;font:inherit;font-size:14px;
@@ -116,9 +117,7 @@
   .btn.warn:hover{background:#b45309}
   .btn.ghost{background:#fff;color:#334155;border:1px solid #cbd5e1}
   .btn.ghost:hover{background:#f1f5f9}
-  .btn:disabled{opacity:.55;cursor:not-allowed;box-shadow:none}
 
-  /* ---------- SKOR & KUNCI ---------- */
   .score{display:none;margin-top:16px;padding:18px;border-radius:14px;background:#0f172a;color:#e2e8f0;font-size:14.5px}
   .score.show{display:block}
   .score b.big{font-size:22px;color:#4ade80}
@@ -131,11 +130,29 @@
   .kunci li .no{color:#f87171;font-weight:800}
   .kunci li .lbl{color:#94a3b8;font-weight:700}
 
+  .materi-panel{display:none;padding:20px 0 70px}
+  .materi-panel.active{display:block}
+  .materi-head{margin:0 0 4px;font-size:18px;color:#1e3a8a}
+  .materi-sub{margin:0 0 16px;font-size:13px;color:#64748b}
+
+  .materi-card{background:#fff;border:1px solid #e2e8f0;border-radius:14px;
+               padding:18px 20px;margin-bottom:14px;box-shadow:0 1px 3px rgba(15,23,42,.05)}
+  .materi-card h3{margin:0 0 12px;font-size:17px;color:#1e3a8a;
+                  border-bottom:2px solid #e2e8f0;padding-bottom:8px}
+  .materi-card .isi{font-size:14px;color:#334155;line-height:1.65}
+  .materi-card .isi p{margin:0 0 9px}
+  .materi-card .isi ul,.materi-card .isi ol{margin:6px 0 10px;padding-left:22px}
+  .materi-card .isi li{margin:4px 0}
+  .materi-card .isi strong{color:#0f172a}
+  .materi-card .isi .hl{background:#dbeafe;padding:2px 6px;border-radius:4px;font-weight:600}
+  .materi-card .isi .warn{background:#fef3c7;padding:2px 6px;border-radius:4px;font-weight:600;color:#92400e}
+
   @media(max-width:600px){
-    header.top h1{font-size:17px}
+    header.top h1{font-size:16.5px}
     .q-text{font-size:14px}
     .opt{font-size:13.5px}
     .home > h2{font-size:19px}
+    .materi-card .isi{font-size:13.5px}
   }
 </style>
 </head>
@@ -144,71 +161,91 @@
 <header class="top">
   <div class="wrap">
     <h1>Latihan Soal Asesmen Sumatif Akhir Semester Ganjil — Kelas VIII</h1>
-    <p>IPS &amp; PJOK · Kurikulum Merdeka · Tahun Pelajaran 2026/2027</p>
+    <p>IPS · PJOK · PAK · Kurikulum Merdeka · Tahun Pelajaran 2026/2027</p>
   </div>
 </header>
 
-<!-- ================= HALAMAN PILIH PLATFORM ================= -->
 <div class="home" id="home">
   <h2>Pilih platform pengerjaan</h2>
-  <p class="sub">Kedua platform memuat mapel <b>IPS</b> dan <b>PJOK</b>. Pilih salah satu sesuai kebutuhanmu.</p>
+  <p class="sub">Kedua platform memuat 3 mapel: <b>IPS</b>, <b>PJOK</b>, dan <b>PAK</b>.</p>
 
   <div class="cards">
     <div class="card p1">
       <span class="tag">Platform 1</span>
       <h3>Mode Latihan</h3>
       <p>Kerjakan soal dengan pembahasan dan kunci yang langsung muncul di setiap nomor.</p>
-      <ul>
-        <li>Pembahasan per soal</li>
-        <li>Bisa diulang kapan saja (Reset)</li>
-        <li>Tanpa batas waktu</li>
-      </ul>
-      <div class="maps"><span>📘 IPS</span><span>🏃 PJOK</span></div>
+      <ul><li>Pembahasan per soal</li><li>Bisa diulang (Reset)</li><li>Tanpa batas waktu</li></ul>
+      <div class="maps"><span>📘 IPS</span><span>🏃 PJOK</span><span>🛡️ PAK</span></div>
       <button data-platform="1">Masuk Platform 1 →</button>
     </div>
 
     <div class="card p2">
       <span class="tag">Platform 2</span>
       <h3>Mode Ujian</h3>
-      <p>Kerjakan seperti ujian sebenarnya. Jawaban dikunci saat dikumpulkan, kunci tampil di akhir.</p>
-      <ul>
-        <li>Timer 45 menit per mapel</li>
-        <li>Tanpa bocoran kunci selama ujian</li>
-        <li>Kunci &amp; skor muncul setelah dikumpulkan</li>
-      </ul>
-      <div class="maps"><span>📘 IPS</span><span>🏃 PJOK</span></div>
+      <p>Kerjakan seperti ujian sebenarnya. Jawaban dikunci saat dikumpulkan.</p>
+      <ul><li>Timer 45 menit per mapel</li><li>Tanpa bocoran kunci</li><li>Kunci tampil setelah dikumpulkan</li></ul>
+      <div class="maps"><span>📘 IPS</span><span>🏃 PJOK</span><span>🛡️ PAK</span></div>
       <button data-platform="2">Masuk Platform 2 →</button>
+    </div>
+  </div>
+
+  <h2 style="margin-top:34px">Materi pembelajaran</h2>
+  <p class="sub">Baca ringkasan materi dari 3 mapel sebelum mengerjakan soal.</p>
+  <div class="cards">
+    <div class="card pm">
+      <span class="tag">Materi</span>
+      <h3>📚 Buka Materi Lengkap</h3>
+      <p>Ringkasan materi IPS, PJOK, dan PAK dalam satu tempat.</p>
+      <ul><li>IPS: 5 topik</li><li>PJOK: 7 cabang olahraga</li><li>PAK: 5 topik nilai hidup sederhana</li></ul>
+      <div class="maps"><span>📘 IPS</span><span>🏃 PJOK</span><span>🛡️ PAK</span></div>
+      <button id="btnBukaMateri">Buka Materi →</button>
     </div>
   </div>
 </div>
 
-<!-- ================= AREA SOAL ================= -->
+<div id="materialArea" hidden>
+  <div class="exam-bar">
+    <div class="left">
+      <button class="btn-back" id="btnBackMateri">← Kembali</button>
+      <span class="platform-label pm">📚 Materi Pembelajaran</span>
+    </div>
+  </div>
+  <nav class="tabs">
+    <button class="tab active" data-materi="ips">📘 IPS</button>
+    <button class="tab" data-materi="pjok">🏃 PJOK</button>
+    <button class="tab" data-materi="pak">🛡️ PAK</button>
+  </nav>
+  <main class="wrap">
+    <div class="materi-panel active" id="materi-ips"></div>
+    <div class="materi-panel" id="materi-pjok"></div>
+    <div class="materi-panel" id="materi-pak"></div>
+  </main>
+</div>
+
 <div id="examArea" hidden>
   <div class="exam-bar">
     <div class="left">
       <button class="btn-back" id="btnBack">← Ganti Platform</button>
       <span class="platform-label p1" id="platformLabel">Platform 1 · Mode Latihan</span>
     </div>
-    <span class="timer" id="timer" hidden>⏱ 45:00</span>
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+      <button class="btn-materi" id="btnMateriDariUjian">📚 Materi</button>
+      <span class="timer" id="timer" hidden>⏱ 45:00</span>
+    </div>
   </div>
-
   <nav class="tabs">
     <button class="tab active" data-subject="ips">📘 IPS</button>
     <button class="tab" data-subject="pjok">🏃 PJOK</button>
+    <button class="tab" data-subject="pak">🛡️ PAK</button>
   </nav>
-
   <main class="wrap" id="app"></main>
 </div>
 
 <script>
-/* ============================================================
-   1. DATA SOAL
-   ============================================================ */
 const L = ['A','B','C','D'];
 const LABEL = { pg:'PG', bs:'B/S', match:'Jodoh', isian:'Isian', uraian:'Uraian' };
 
 const DATA = {
-  /* ------------------------- IPS ------------------------- */
   ips: {
     nama: "Ilmu Pengetahuan Sosial (IPS)",
     desc: "Kegiatan ekonomi, pelaku ekonomi, pasar, lembaga keuangan, dan perdagangan internasional.",
@@ -265,7 +302,6 @@ const DATA = {
         { q:"Jual beli saham dilakukan di ....",
           o:["Pasar modal","Pasar barang","Pasar tenaga kerja","Pasar tradisional"], k:0 }
       ]},
-
       { type:"bs", title:"B. Benar – Salah (centang salah satu)", start:26, items:[
         { q:"Konsumen berperan membeli barang/jasa, sedangkan produsen menghasilkan barang/jasa.", k:"B" },
         { q:"Bea masuk dikenakan pada barang impor, sedangkan bea keluar dikenakan pada barang ekspor.", k:"B" },
@@ -273,7 +309,6 @@ const DATA = {
         { q:"Tujuan perdagangan internasional antara lain memperoleh barang yang tidak diproduksi dalam negeri.", k:"B" },
         { q:"Rumah tangga konsumen hanya berperan sebagai pengguna barang/jasa dan tidak menyediakan faktor produksi.", k:"S" }
       ]},
-
       { type:"match", title:"C. Menjodohkan (centang satu jawaban)", start:31, items:[
         { q:"Pedagang mengantar beras ke pasar. Kegiatan tersebut termasuk ....",
           o:["Produksi","Distribusi","Konsumsi","Investasi"], k:1 },
@@ -286,7 +321,6 @@ const DATA = {
         { q:"Devisa dalam perdagangan internasional berarti ....",
           o:["Valuta asing","Pajak barang","Barang ekspor","Pinjaman bank"], k:0 }
       ]},
-
       { type:"isian", title:"D. Isian Singkat", start:36, items:[
         { q:"Pak Budi menanam jagung di sawah. Kegiatan ekonomi yang dilakukan Pak Budi adalah ....",
           a:["produksi"] },
@@ -299,14 +333,13 @@ const DATA = {
         { q:"Neraca perdagangan disebut surplus apabila ....",
           a:["ekspor lebih besar","ekspor melebihi impor","ekspor > impor","nilai ekspor lebih besar"] }
       ]},
-
       { type:"uraian", title:"E. Uraian", start:41, items:[
         { q:"Berikan contoh aktivitas kegiatan ekonomi dari petani, pedagang, dan konsumen dalam kehidupan sehari-hari.",
           a:"Petani menanam padi (produksi) → pedagang mengantar/menjual beras ke pasar (distribusi) → konsumen membeli dan memasak beras untuk dimakan (konsumsi)." },
         { q:"Bedakan peran rumah tangga produsen dan rumah tangga konsumen dalam kegiatan ekonomi.",
           a:"Rumah tangga produsen menghasilkan barang/jasa dan menggunakan faktor produksi; rumah tangga konsumen menggunakan barang/jasa serta menyediakan faktor produksi seperti tenaga kerja dan modal." },
         { q:"Sebutkan dan jelaskan fungsi tiga lembaga keuangan bukan bank di Indonesia.",
-          a:"(1) Asuransi: mengalihkan/mengelola risiko. (2) Pegadaian: menyalurkan pinjaman dengan jaminan barang. (3) Koperasi simpan pinjam: menghimpun dan menyalurkan dana anggota. (Bisa juga: leasing, dana pensiun.)" },
+          a:"(1) Asuransi: mengalihkan/mengelola risiko. (2) Pegadaian: menyalurkan pinjaman dengan jaminan barang. (3) Koperasi simpan pinjam: menghimpun dan menyalurkan dana anggota." },
         { q:"Analisislah cara agar pelaku ekonomi tradisional dapat bertahan dalam era digitalisasi ekonomi.",
           a:"Memanfaatkan media sosial/marketplace untuk pemasaran, pembayaran digital/QRIS, pencatatan keuangan digital, menjaga kualitas produk, dan promosi online." },
         { q:"Bedakan pasar konkret dan pasar abstrak.",
@@ -315,7 +348,6 @@ const DATA = {
     ]
   },
 
-  /* ------------------------- PJOK ------------------------- */
   pjok: {
     nama: "Pendidikan Jasmani, Olahraga & Kesehatan (PJOK)",
     desc: "Sepak bola, bola basket, bola voli, tenis meja, rounders, lompat jauh, dan pencak silat.",
@@ -376,16 +408,14 @@ const DATA = {
         { q:"Saat transisi dari bertahan ke serangan dan bola pertama melambung di udara, peran serta posisi paling tepat adalah ....",
           o:["Setter mengambil bola kedua, spiker bersiap menyerang","Spiker mengambil bola pertama","Semua pemain diam","Libero melakukan smash"], k:0 }
       ]},
-
-      { type:"bs", title:"B. Benar – Salah (Tenis Meja) — centang salah satu", start:1, items:[
+      { type:"bs", title:"B. Benar – Salah (Tenis Meja) — centang salah satu", start:28, items:[
         { q:"Pegangan shakehand memudahkan peralihan pukulan forehand dan backhand.", k:"B" },
         { q:"Berdiri tegak dengan lutut terkunci adalah stance ideal saat menerima servis.", k:"S" },
         { q:"Footwork yang lincah membantu mengatur posisi tubuh pada jarak ideal sebelum memukul bola.", k:"B" },
         { q:"Saat backhand push, bola boleh dikenai di belakang punggung agar putaran lebih kuat.", k:"S" },
         { q:"Servis tenis meja dilakukan dengan melambungkan bola dari telapak tangan terbuka, bola memantul di meja sendiri lalu melewati net.", k:"B" }
       ]},
-
-      { type:"match", title:"C. Menjodohkan (Rounders) — centang satu jawaban", start:1, items:[
+      { type:"match", title:"C. Menjodohkan (Rounders) — centang satu jawaban", start:33, items:[
         { q:"Pukulan melambung tinggi ke area outfield disebut ....",
           o:["Fly ball","Tag out","Roll","Catch"], k:0 },
         { q:"Lemparan rendah sejajar permukaan tanah disebut ....",
@@ -397,8 +427,7 @@ const DATA = {
         { q:"Pemukul berlari cepat menuju base setelah memukul bola disebut ....",
           o:["Baserunning","Pitching","Catching","Tagging"], k:0 }
       ]},
-
-      { type:"isian", title:"D. Isian Singkat (Lompat Jauh)", start:1, items:[
+      { type:"isian", title:"D. Isian Singkat (Lompat Jauh)", start:38, items:[
         { q:"Kecepatan lari pada 3–4 langkah terakhir sebelum papan tumpu harus ....",
           a:["maksimal","maksimum","cepat","tercepat"] },
         { q:"Arah momentum gaya dorong yang dihasilkan saat menumpu adalah ....",
@@ -410,12 +439,11 @@ const DATA = {
         { q:"Gaya lompat jauh dengan posisi badan melenting ke belakang, lengan terangkat, dan dada dibusungkan disebut ....",
           a:["menggantung","gaya menggantung","hang style","schnepper"] }
       ]},
-
-      { type:"uraian", title:"E. Uraian (Pencak Silat)", start:1, items:[
+      { type:"uraian", title:"E. Uraian (Pencak Silat)", start:43, items:[
         { q:"Jelaskan perbedaan fungsi kuda-kuda dan sikap pasang, serta sebutkan 2 contoh variasinya.",
           a:"Kuda-kuda = fondasi keseimbangan tubuh; sikap pasang = sikap siap siaga menghadapi lawan. Contoh kuda-kuda: depan, samping, belakang. Contoh sikap pasang: atas, tengah, bawah." },
         { q:"Sebutkan dan jelaskan 3 jenis variasi pola langkah dalam pencak silat.",
-          a:"(1) Pola langkah lurus: maju/mundur. (2) Pola langkah zig-zag: menghindar ke samping. (3) Pola langkah huruf U/S: mengelabui lawan. Semua berfungsi mengatur posisi dan mengecoh lawan." },
+          a:"(1) Pola langkah lurus: maju/mundur. (2) Pola langkah zig-zag: menghindar ke samping. (3) Pola langkah huruf U/S: mengelabui lawan." },
         { q:"Jelaskan 2 variasi pukulan dan 2 variasi tendangan dalam pencak silat.",
           a:"Pukulan: pukulan lurus dan pukulan samping. Tendangan: tendangan lurus dan tendangan sabit/T." },
         { q:"Bedakan mekanisme tubuh antara tangkisan dan elakan saat menghadapi serangan pukulan lurus lawan.",
@@ -424,37 +452,243 @@ const DATA = {
           a:"(1) Agar tidak melukai pasangan. (2) Agar gerakan tetap terkontrol, efektif, dan tubuh tidak mudah jatuh/kehilangan keseimbangan." }
       ]}
     ]
+  },
+
+  pak: {
+    nama: "Pendidikan Anti Korupsi (PAK)",
+    desc: "Nilai Hidup Sederhana: konsep dasar, kebutuhan vs keinginan, akar perilaku koruptif, pengelolaan keuangan, dan sinergi dengan kejujuran & kepedulian sosial.",
+    sections: [
+      { type:"pg", title:"A. Pilihan Ganda (HOTS) — Konsep Dasar & Budaya Konsumtif", start:1, items:[
+        { q:"Hidup sederhana menurut konsep yang benar adalah ....",
+          o:["Hidup miskin dan serba kekurangan","Hidup proporsional, fungsional, dan wajar","Hidup pelit dan tidak mau berbagi","Hidup menolak semua kemajuan teknologi"], k:1 },
+        { q:"Perbedaan utama antara hidup sederhana dan kemiskinan terletak pada ....",
+          o:["Jumlah harta yang dimiliki","Kesadaran memilih hidup proporsional vs keterpaksaan","Status sosial di masyarakat","Jenis pekerjaan yang dilakukan"], k:1 },
+        { q:"Konsep \"cukup\" (sufficiency) dalam hidup sederhana berarti ....",
+          o:["Berhenti bekerja setelah punya uang","Merasa cukup dengan yang dimiliki dan tidak serakah","Menolak semua bentuk kemajuan","Hidup tanpa tujuan"], k:1 },
+        { q:"Sikap qana'ah dalam Islam berarti ....",
+          o:["Merasa cukup dengan pemberian Allah dan tidak tamak","Menolak bekerja keras","Hidup miskin secara sengaja","Tidak peduli dengan orang lain"], k:0 },
+        { q:"Seseorang yang hidup sederhana tetapi tetap bekerja keras dan berprestasi menunjukkan ....",
+          o:["Hidup sederhana tidak sejalan dengan kemajuan","Kesederhanaan bersifat adaptif dan fungsional","Kesederhanaan berarti anti-kemajuan","Kesederhanaan hanya untuk orang miskin"], k:1 },
+        { q:"Perbedaan mendasar antara kebutuhan dan keinginan adalah ....",
+          o:["Kebutuhan harus dipenuhi, keinginan bisa ditunda","Keinginan lebih penting dari kebutuhan","Keduanya sama saja","Kebutuhan hanya untuk orang kaya"], k:0 },
+        { q:"FOMO (Fear of Missing Out) dapat mendorong perilaku konsumtif karena ....",
+          o:["Membuat orang tidak peduli","Membuat orang merasa harus mengikuti tren agar tidak ketinggalan","Membuat orang lebih hemat","Membuat orang bekerja lebih giat"], k:1 },
+        { q:"Flexing di media sosial adalah ....",
+          o:["Berbagi ilmu pengetahuan","Pamer kekayaan atau gaya hidup berlebihan","Membantu sesama","Bekerja sama dalam proyek"], k:1 },
+        { q:"Contoh belanja impulsif adalah ....",
+          o:["Membeli barang sesuai daftar kebutuhan","Membeli barang karena diskon padahal tidak dibutuhkan","Menabung untuk kebutuhan masa depan","Membuat anggaran bulanan"], k:1 },
+        { q:"Menyusun skala prioritas belanja bertujuan untuk ....",
+          o:["Membelanjakan semua uang","Memastikan kebutuhan penting terpenuhi lebih dahulu","Menghabiskan uang secepat mungkin","Mengikuti tren terbaru"], k:1 }
+      ]},
+      { type:"pg", title:"Lanjutan — Akar Perilaku Koruptif & Pengelolaan Keuangan", start:11, items:[
+        { q:"Gaya hidup hedonis dapat memicu perilaku koruptif karena ....",
+          o:["Membuat orang bahagia","Menimbulkan tekanan finansial yang mendorong jalan pintas","Meningkatkan produktivitas","Membuat orang lebih jujur"], k:1 },
+        { q:"Financial pressure dalam konteks perilaku koruptif adalah ....",
+          o:["Tekanan untuk hidup hemat","Tekanan finansial akibat gaya hidup melebihi kemampuan","Tekanan untuk menabung","Tekanan untuk berbagi"], k:1 },
+        { q:"Gengsi dalam konteks konsumsi berarti ....",
+          o:["Keinginan untuk tampil sederhana","Dorongan validasi status sosial melalui simbol materi","Kesadaran akan pentingnya menabung","Kepedulian terhadap sesama"], k:1 },
+        { q:"Contoh standar ganda dalam menilai kesederhanaan adalah ....",
+          o:["Menilai sederhana untuk diri sendiri dan orang lain","Menuntut orang lain sederhana tetapi diri sendiri boros","Konsisten dalam bersikap","Adil terhadap semua orang"], k:1 },
+        { q:"Penyalahgunaan dana kolektif untuk kepentingan pribadi termasuk ....",
+          o:["Perilaku terpuji","Perilaku koruptif","Perilaku sederhana","Perilaku dermawan"], k:1 },
+        { q:"Langkah pertama dalam mengelola uang saku adalah ....",
+          o:["Membelanjakan semua uang","Membuat perencanaan/anggaran","Meminjam uang teman","Membeli barang mahal"], k:1 },
+        { q:"Menabung secara terukur berarti ....",
+          o:["Menabung sesuai kemampuan secara konsisten","Menabung hanya jika ada sisa","Tidak perlu menabung","Menabung dengan jumlah besar sekaligus"], k:0 },
+        { q:"Transparansi dana kegiatan bersama berarti ....",
+          o:["Menyembunyikan laporan keuangan","Keterbukaan laporan keuangan kepada semua pihak","Menggunakan dana sesuka hati","Tidak perlu laporan"], k:1 },
+        { q:"Akuntabilitas pengelolaan dana berarti ....",
+          o:["Tidak perlu pertanggungjawaban","Kewajiban mempertanggungjawabkan penggunaan dana","Bebas menggunakan dana","Menyembunyikan dana"], k:1 },
+        { q:"Kegiatan edukatif sebaiknya independen dari pengaruh komersial karena ....",
+          o:["Agar lebih mahal","Agar tetap sejalan dengan nilai kesederhanaan dan misi pendidikan","Agar lebih menarik","Agar lebih menguntungkan"], k:1 }
+      ]},
+      { type:"pg", title:"Lanjutan — Sinergi Kesederhanaan, Kejujuran & Kepedulian Sosial", start:21, items:[
+        { q:"Hubungan kesederhanaan dan kejujuran adalah ....",
+          o:["Tidak ada hubungan","Saling menguatkan untuk menjaga integritas dan kepercayaan","Saling bertentangan","Hanya penting untuk orang kaya"], k:1 },
+        { q:"Keadilan sosial dalam konteks kesederhanaan berarti ....",
+          o:["Membeda-bedakan orang berdasarkan status ekonomi","Menghapus diskriminasi status ekonomi dan menghargai martabat manusia","Hanya peduli pada orang kaya","Tidak peduli pada orang miskin"], k:1 },
+        { q:"Empati terhadap sesama ditunjukkan dengan ....",
+          o:["Acuh tak acuh","Memahami dan peduli terhadap kesulitan orang lain","Mementingkan diri sendiri","Menghindari orang lain"], k:1 },
+        { q:"Berbagi tanpa pamrih berarti ....",
+          o:["Berbagi dengan mengharap imbalan","Berbagi dengan tulus tanpa mengharap imbalan","Berbagi hanya untuk pamer","Berbagi jika ada kamera"], k:1 },
+        { q:"Integritas dalam hidup sederhana tercermin dari ....",
+          o:["Konsistensi antara ucapan dan perbuatan","Kemampuan berbohong","Gaya hidup mewah","Sikap pamer"], k:0 }
+      ]},
+      { type:"bs", title:"B. Benar – Salah (centang salah satu)", start:26, items:[
+        { q:"Hidup sederhana berarti hidup miskin dan serba kekurangan.", k:"S" },
+        { q:"FOMO dapat mendorong perilaku konsumtif berlebihan.", k:"B" },
+        { q:"Gaya hidup hedonis tidak berkaitan dengan perilaku koruptif.", k:"S" },
+        { q:"Transparansi laporan keuangan kelas adalah wujud akuntabilitas.", k:"B" },
+        { q:"Berbagi kepada sesama harus dilakukan dengan euforia berlebihan.", k:"S" }
+      ]},
+      { type:"match", title:"C. Menjodohkan (centang satu jawaban)", start:31, items:[
+        { q:"Sikap merasa cukup dengan pemberian Allah SWT dan tidak tamak disebut ....",
+          o:["Qana'ah","Flexing","FOMO","Hedonis"], k:0 },
+        { q:"Perilaku memamerkan kekayaan atau gaya hidup di media sosial disebut ....",
+          o:["Qana'ah","Flexing","Empati","Akuntabilitas"], k:1 },
+        { q:"Tekanan finansial akibat gaya hidup melebihi kemampuan disebut ....",
+          o:["Financial pressure","Sufficiency","Transparansi","Integritas"], k:0 },
+        { q:"Keterbukaan laporan keuangan kepada semua pihak disebut ....",
+          o:["Transparansi","Gengsi","Greed","FOMO"], k:0 },
+        { q:"Kewajiban mempertanggungjawabkan penggunaan dana disebut ....",
+          o:["Akuntabilitas","Hedonis","Qana'ah","Flexing"], k:0 }
+      ]},
+      { type:"isian", title:"D. Isian Singkat", start:36, items:[
+        { q:"Konsep hidup \"cukup\" dan tidak serakah dalam hidup sederhana disebut ....",
+          a:["sufficiency","cukup","kecukupan"] },
+        { q:"Fenomena rasa takut ketinggalan tren yang mendorong perilaku konsumtif disebut ....",
+          a:["fomo","fear of missing out","takut ketinggalan"] },
+        { q:"Pengendalian diri dalam menghadapi keinginan tanpa batas disebut ....",
+          a:["self regulation","pengendalian diri","regulasi diri","kontrol diri"] },
+        { q:"Penyalahgunaan dana kolektif dan manipulasi laporan anggaran merupakan bentuk perilaku ....",
+          a:["koruptif","korupsi","curang"] },
+        { q:"Kegiatan edukatif sebaiknya independen dari pengaruh .... yang tidak sejalan dengan misi pendidikan.",
+          a:["komersial","komersil","dagang"] }
+      ]},
+      { type:"uraian", title:"E. Uraian (HOTS)", start:41, items:[
+        { q:"Jelaskan perbedaan hidup sederhana dengan sikap pelit.",
+          a:"Hidup sederhana = mengeluarkan harta secara proporsional dan wajar, tetap berbagi sesuai kemampuan. Pelit = enggan mengeluarkan harta meskipun mampu dan ada kebutuhan/orang yang membutuhkan." },
+        { q:"Mengapa FOMO (Fear of Missing Out) dapat mendorong perilaku konsumtif? Jelaskan.",
+          a:"FOMO membuat seseorang merasa harus mengikuti tren agar tidak dianggap ketinggalan. Dorongan ini membuat pembelian dilakukan tanpa perencanaan (impulsif), bukan berdasarkan kebutuhan. Akibatnya pengeluaran melebihi kemampuan." },
+        { q:"Analisislah hubungan antara gaya hidup hedonis dan perilaku koruptif.",
+          a:"Gaya hidup hedonis menuntut pengeluaran besar di luar kemampuan. Hal ini menimbulkan tekanan finansial (financial pressure). Untuk memenuhi gaya hidup tersebut, seseorang terdorong mencari jalan pintas, termasuk menyalahgunakan dana/amanah (korupsi)." },
+        { q:"Bagaimana cara mengelola uang saku secara sederhana dan bertanggung jawab?",
+          a:"Membuat perencanaan/anggaran, memisahkan kebutuhan dan keinginan, menyusun skala prioritas, menabung secara terukur dan konsisten, mencatat pengeluaran, serta menghindari belanja impulsif dan utang konsumtif." },
+        { q:"Jelaskan sinergi antara kesederhanaan, kejujuran, dan kepedulian sosial.",
+          a:"Kesederhanaan mengurangi tekanan untuk tampil mewah sehingga seseorang lebih mudah bersikap jujur. Kejujuran menjaga integritas dan kepercayaan publik. Kepedulian sosial mendorong orang yang sederhana untuk berbagi dan memperlakukan sesama secara adil." }
+      ]}
+    ]
   }
 };
 
-/* ============================================================
-   2. UTIL
-   ============================================================ */
-const esc = s => String(s)
-  .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
-  .replace(/"/g,'&quot;');
-
-const norm = s => (s || '').toLowerCase()
-  .replace(/[^a-z0-9\s]/g, ' ')
-  .replace(/\s+/g, ' ')
-  .trim();
-
-/* ============================================================
-   3. STATE
-   ============================================================ */
-const state = { platform:null, subject:'ips' };
-const DURASI = 45 * 60; // 45 menit
-const timers = {
-  ips : { left:DURASI, id:null, submitted:false },
-  pjok: { left:DURASI, id:null, submitted:false }
+const MATERI = {
+  ips: {
+    nama: "Ilmu Pengetahuan Sosial (IPS)",
+    desc: "Ringkasan 5 topik utama IPS Kelas VIII Semester Ganjil.",
+    topics: [
+      { judul:"1. Kegiatan Ekonomi",
+        isi:`<p><strong>Kegiatan ekonomi</strong> adalah kegiatan manusia untuk memenuhi kebutuhan barang dan jasa.</p>
+        <ol><li><strong>Produksi</strong> — menghasilkan barang/jasa.</li>
+        <li><strong>Distribusi</strong> — menyalurkan barang/jasa dari produsen ke konsumen.</li>
+        <li><strong>Konsumsi</strong> — menggunakan barang/jasa untuk memenuhi kebutuhan.</li></ol>
+        <p>Perubahan iklim dapat memengaruhi kegiatan ekonomi, misalnya kemarau panjang menurunkan produksi pertanian dan menaikkan harga.</p>` },
+      { judul:"2. Pelaku Ekonomi",
+        isi:`<ul><li><strong>Rumah tangga</strong> — konsumen &amp; pemilik faktor produksi.</li>
+        <li><strong>Perusahaan</strong> — menghasilkan barang/jasa.</li>
+        <li><strong>Pemerintah</strong> — regulator, produsen, konsumen, distributor.</li>
+        <li><strong>Masyarakat luar negeri</strong> — melalui ekspor-impor.</li></ul>` },
+      { judul:"3. Pasar dan Harga",
+        isi:`<p><strong>Harga</strong> terbentuk dari interaksi <strong>permintaan</strong> dan <strong>penawaran</strong>. Hukum permintaan: harga naik → permintaan turun.</p>
+        <p>Fungsi pasar: mempertemukan penjual &amp; pembeli, membentuk harga, mendistribusikan barang.</p>
+        <ul><li><strong>Konkret</strong> — barang dapat dipegang (pasar tradisional).</li>
+        <li><strong>Abstrak</strong> — transaksi tidak selalu bertemu langsung (pasar modal).</li></ul>` },
+      { judul:"4. Lembaga Keuangan",
+        isi:`<ul><li><strong>Bank</strong> — bank sentral, bank umum, BPR.</li>
+        <li><strong>Non-bank</strong> — asuransi, pegadaian, koperasi simpan pinjam, leasing, dana pensiun.</li></ul>
+        <p>Manfaat: menyimpan uang aman, memperoleh pinjaman, mengalihkan risiko.</p>` },
+      { judul:"5. Perdagangan Internasional",
+        isi:`<ul><li><strong>Ekspor</strong> — menjual barang ke luar negeri.</li>
+        <li><strong>Impor</strong> — membeli barang dari luar negeri.</li>
+        <li><strong>Devisa</strong> — valuta asing dari ekspor.</li>
+        <li><strong>Bea masuk</strong> (impor) &amp; <strong>bea keluar</strong> (ekspor).</li></ul>
+        <p><strong>Surplus</strong>: ekspor &gt; impor. <strong>Defisit</strong>: impor &gt; ekspor.</p>` }
+    ]
+  },
+  pjok: {
+    nama: "Pendidikan Jasmani, Olahraga & Kesehatan (PJOK)",
+    desc: "Ringkasan 7 cabang olahraga PJOK Kelas VIII Semester Ganjil.",
+    topics: [
+      { judul:"1. Sepak Bola",
+        isi:`<p>Teknik dasar: mengontrol, menggiring, menendang.</p>
+        <ul><li>Operan pendek: kaki dalam.</li><li>Operan jauh/melambung: punggung kaki.</li>
+        <li>Menahan bola: kaki ditarik ke belakang untuk meredam laju.</li></ul>` },
+      { judul:"2. Bola Basket",
+        isi:`<ul><li>Chest pass: operan dada jarak pendek.</li>
+        <li>Bounce pass: operan memantul, efektif lewati pemain tinggi.</li>
+        <li>Baseball/overhead pass: umpan panjang cepat.</li>
+        <li>Pivot: penyelamatan setelah berhenti dribble agar tidak travelling.</li></ul>
+        <p>Pelanggaran: travelling, double dribble, foul.</p>` },
+      { judul:"3. Bola Voli",
+        isi:`<ul><li>Passing bawah: menerima servis keras, arahkan ke setter.</li>
+        <li>Passing atas: bola setinggi dahi, dilakukan setter.</li>
+        <li>Pola 3 sentuhan: penerimaan → umpan → serangan.</li>
+        <li>Back row defense: coverage &amp; overlap.</li></ul>` },
+      { judul:"4. Tenis Meja",
+        isi:`<ul><li>Shakehand: memudahkan peralihan forehand–backhand.</li>
+        <li>Stance ideal: kaki dibuka selebar bahu, lutut ditekuk.</li>
+        <li>Servis: bola dilambungkan dari telapak tangan terbuka.</li></ul>` },
+      { judul:"5. Rounders",
+        isi:`<ul><li><strong>Fly ball</strong>: pukulan melambung ke outfield.</li>
+        <li><strong>Lemparan bawah/roll</strong>: lemparan rendah sejajar tanah.</li>
+        <li><strong>Tag out</strong>: mematikan pelari dengan menyentuhkan bola.</li>
+        <li><strong>Catch fly ball</strong>: menangkap bola melambung.</li>
+        <li><strong>Baserunning</strong>: berlari menuju base.</li></ul>` },
+      { judul:"6. Lompat Jauh",
+        isi:`<p>Fase: awalan, tolakan, melayang, mendarat.</p>
+        <ul><li>Awalan: 3–4 langkah terakhir maksimal.</li>
+        <li>Tolakan: satu kaki terkuat.</li>
+        <li>Mendarat: lutut ditekuk untuk meredam benturan.</li>
+        <li>Gaya: menggantung, guling depan, berjalan di udara.</li></ul>` },
+      { judul:"7. Pencak Silat",
+        isi:`<ul><li>Kuda-kuda: fondasi keseimbangan (depan, samping, belakang).</li>
+        <li>Sikap pasang: siap siaga (atas, tengah, bawah).</li>
+        <li>Pola langkah: lurus, zig-zag, huruf U/S.</li>
+        <li>Pukulan: lurus, samping, sanggah.</li>
+        <li>Tendangan: lurus, sabit/T, jejag.</li>
+        <li>Belaan: tangkisan (kontak) &amp; elakan (tanpa kontak).</li></ul>` }
+    ]
+  },
+  pak: {
+    nama: "Pendidikan Anti Korupsi (PAK)",
+    desc: "Ringkasan 5 topik nilai Hidup Sederhana sesuai kisi-kisi ASAS Ganjil 2026/2027.",
+    topics: [
+      { judul:"1. Konsep Dasar & Hakikat Hidup Sederhana",
+        isi:`<p><strong>Hidup sederhana</strong> adalah pola hidup yang <span class="hl">proporsional, fungsional, dan wajar</span>.</p>
+        <p><span class="warn">BUKAN berarti</span> miskin, pelit, atau anti-kemajuan.</p>
+        <ul><li><strong>Sufficiency</strong> — merasa cukup.</li>
+        <li><strong>Qana'ah</strong> — cukup dengan pemberian Allah SWT.</li>
+        <li><strong>Self-regulation</strong> — pengendalian diri.</li></ul>` },
+      { judul:"2. Kebutuhan vs Keinginan & Budaya Konsumtif",
+        isi:`<p><strong>Kebutuhan</strong> fungsional mendesak; <strong>keinginan</strong> tidak selalu dibutuhkan.</p>
+        <ul><li>Belanja impulsif</li><li>Berutang konsumtif</li>
+        <li><strong>FOMO</strong> — takut ketinggalan tren</li>
+        <li><strong>Flexing</strong> — pamer kekayaan</li></ul>
+        <p>Solusi: skala prioritas &amp; efisiensi.</p>` },
+      { judul:"3. Akar Psikologis Perilaku Koruptif",
+        isi:`<p>Gaya hidup hedonis → tekanan finansial → jalan pintas → korupsi.</p>
+        <ul><li><strong>Gengsi</strong> — validasi status sosial.</li>
+        <li><strong>Greed</strong> — keserakahan.</li>
+        <li><strong>Standar ganda</strong> — boros untuk diri, sederhana untuk orang lain.</li></ul>
+        <p>Bentuk: penyalahgunaan dana kolektif, manipulasi laporan anggaran.</p>` },
+      { judul:"4. Pengelolaan Keuangan",
+        isi:`<ul><li>Perencanaan uang saku.</li><li>Menabung terukur.</li>
+        <li>Diskusi anggaran keluarga.</li>
+        <li><strong>Transparansi</strong> &amp; <strong>akuntabilitas</strong> dana bersama.</li>
+        <li>Kegiatan edukatif independen dari pengaruh komersial.</li></ul>` },
+      { judul:"5. Sinergi Kesederhanaan, Kejujuran & Kepedulian Sosial",
+        isi:`<ul><li>Kesederhanaan + kejujuran = integritas.</li>
+        <li>Keadilan sosial: hapus diskriminasi status ekonomi.</li>
+        <li>Empati terhadap sesama.</li>
+        <li>Berbagi tanpa pamrih, tanpa euforia berlebihan.</li></ul>` }
+    ]
+  }
 };
 
-/* ============================================================
-   4. RENDER SOAL
-   ============================================================ */
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const norm = s => (s || '').toLowerCase().replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
+
+const state = { platform:null, subject:'ips' };
+const DURASI = 45 * 60;
+const timers = {
+  ips : { left:DURASI, id:null, submitted:false },
+  pjok: { left:DURASI, id:null, submitted:false },
+  pak : { left:DURASI, id:null, submitted:false }
+};
+let materialReturnTo = 'home';
+
 function renderPanel(key){
   const d = DATA[key];
-  const mode = state.platform;             // 1 = latihan, 2 = ujian
+  const mode = state.platform;
   let h = `<section class="panel" data-key="${key}" id="panel-${key}">`;
   h += `<div class="panel-head"><h2>${esc(d.nama)}</h2><p>${esc(d.desc)}</p></div>`;
 
@@ -510,20 +744,26 @@ function renderPanel(key){
             <button class="btn warn" data-submit="${key}">📤 Kumpulkan Jawaban</button>
           </div>`;
   }
-
-  h += `<div class="score" id="score-${key}"></div>`;
-  h += `</section>`;
+  h += `<div class="score" id="score-${key}"></div></section>`;
   return h;
 }
 
 function buildPanels(){
-  document.getElementById('app').innerHTML =
-    Object.keys(DATA).map(renderPanel).join('');
+  document.getElementById('app').innerHTML = Object.keys(DATA).map(renderPanel).join('');
 }
 
-/* ============================================================
-   5. MASUK / KELUAR PLATFORM
-   ============================================================ */
+function renderMateri(){
+  Object.keys(MATERI).forEach(key => {
+    const m = MATERI[key];
+    const el = document.getElementById('materi-' + key);
+    let h = `<h2 class="materi-head">${esc(m.nama)}</h2><p class="materi-sub">${esc(m.desc)}</p>`;
+    m.topics.forEach(t => {
+      h += `<div class="materi-card"><h3>${esc(t.judul)}</h3><div class="isi">${t.isi}</div></div>`;
+    });
+    el.innerHTML = h;
+  });
+}
+
 function resetSemuaTimer(){
   Object.keys(timers).forEach(k => {
     if (timers[k].id) clearInterval(timers[k].id);
@@ -531,12 +771,19 @@ function resetSemuaTimer(){
   });
 }
 
+function tampilkan(el){
+  ['home','examArea','materialArea'].forEach(id => {
+    document.getElementById(id).hidden = (id !== el);
+  });
+  window.scrollTo({ top:0, behavior:'smooth' });
+}
+
 function masukPlatform(p){
   state.platform = p;
   state.subject  = 'ips';
   resetSemuaTimer();
-
   document.getElementById('home').hidden = true;
+  document.getElementById('materialArea').hidden = true;
   document.getElementById('examArea').hidden = false;
 
   const lbl = document.getElementById('platformLabel');
@@ -550,10 +797,8 @@ function masukPlatform(p){
 
 function keluarPlatform(){
   resetSemuaTimer();
-  document.getElementById('examArea').hidden = true;
-  document.getElementById('home').hidden = false;
+  tampilkan('home');
   state.platform = null;
-  window.scrollTo({ top:0, behavior:'smooth' });
 }
 
 document.querySelectorAll('[data-platform]').forEach(btn => {
@@ -561,13 +806,32 @@ document.querySelectorAll('[data-platform]').forEach(btn => {
 });
 document.getElementById('btnBack').addEventListener('click', keluarPlatform);
 
-/* ============================================================
-   6. PINDAH MAPEL + TIMER
-   ============================================================ */
+function bukaMateri(dari){
+  materialReturnTo = dari;
+  renderMateri();
+  pindahMateri('ips');
+  tampilkan('materialArea');
+}
+document.getElementById('btnBukaMateri').addEventListener('click', () => bukaMateri('home'));
+document.getElementById('btnMateriDariUjian').addEventListener('click', () => bukaMateri('exam'));
+document.getElementById('btnBackMateri').addEventListener('click', () => {
+  tampilkan(materialReturnTo === 'exam' ? 'examArea' : 'home');
+});
+
+function pindahMateri(key){
+  document.querySelectorAll('[data-materi]').forEach(t =>
+    t.classList.toggle('active', t.dataset.materi === key));
+  document.querySelectorAll('.materi-panel').forEach(p =>
+    p.classList.toggle('active', p.id === 'materi-' + key));
+  window.scrollTo({ top:0, behavior:'smooth' });
+}
+document.querySelectorAll('[data-materi]').forEach(tab => {
+  tab.addEventListener('click', () => pindahMateri(tab.dataset.materi));
+});
+
 function pindahMapel(sub){
   state.subject = sub;
-
-  document.querySelectorAll('.tab').forEach(t =>
+  document.querySelectorAll('.tab[data-subject]').forEach(t =>
     t.classList.toggle('active', t.dataset.subject === sub));
   document.querySelectorAll('.panel').forEach(p =>
     p.classList.toggle('active', p.dataset.key === sub));
@@ -578,8 +842,7 @@ function pindahMapel(sub){
   }
   updateTimerUI();
 }
-
-document.querySelectorAll('.tab').forEach(tab => {
+document.querySelectorAll('.tab[data-subject]').forEach(tab => {
   tab.addEventListener('click', () => {
     pindahMapel(tab.dataset.subject);
     window.scrollTo({ top:0, behavior:'smooth' });
@@ -592,41 +855,28 @@ function startTimer(sub){
   t.id = setInterval(() => {
     t.left--;
     if (t.left <= 0){
-      t.left = 0;
-      stopTimer(sub);
-      updateTimerUI();
-      kumpulkan(sub, true);   // waktu habis → otomatis kumpul
-      return;
+      t.left = 0; stopTimer(sub); updateTimerUI();
+      kumpulkan(sub, true); return;
     }
     updateTimerUI();
   }, 1000);
 }
-
 function stopTimer(sub){
   const t = timers[sub];
   if (t.id){ clearInterval(t.id); t.id = null; }
 }
-
 function updateTimerUI(){
   const el = document.getElementById('timer');
   if (state.platform !== 2){ el.hidden = true; return; }
-
   el.hidden = false;
   const t = timers[state.subject];
-  if (t.submitted){
-    el.textContent = '✔ Terkumpul';
-    el.classList.remove('danger');
-    return;
-  }
+  if (t.submitted){ el.textContent = '✔ Terkumpul'; el.classList.remove('danger'); return; }
   const m = String(Math.floor(t.left / 60)).padStart(2,'0');
   const s = String(t.left % 60).padStart(2,'0');
   el.textContent = `⏱ ${m}:${s}`;
   el.classList.toggle('danger', t.left <= 300);
 }
 
-/* ============================================================
-   7. CHECKBOX "SATU PILIHAN" (B/S & Menjodohkan)
-   ============================================================ */
 document.addEventListener('change', e => {
   const t = e.target;
   if (t.classList.contains('chk-group') && t.checked){
@@ -636,9 +886,6 @@ document.addEventListener('change', e => {
   }
 });
 
-/* ============================================================
-   8. PLATFORM 1 — PERIKSA JAWABAN (pembahasan per soal)
-   ============================================================ */
 function periksaLatihan(key){
   const d = DATA[key];
   const panel = document.getElementById('panel-' + key);
@@ -650,21 +897,17 @@ function periksaLatihan(key){
       const box = panel.querySelector('#q-' + id);
       const fb  = box.querySelector('.feedback');
       box.classList.remove('correct','wrong');
-      fb.className = 'feedback';
-      fb.innerHTML = '';
+      fb.className = 'feedback'; fb.innerHTML = '';
 
       if (sec.type === 'pg' || sec.type === 'match'){
         total++;
         const sel = box.querySelector('input:checked');
         const val = sel ? Number(sel.value) : null;
         if (val === it.k){
-          benar++;
-          box.classList.add('correct');
-          fb.className = 'feedback ok';
-          fb.innerHTML = '✔ Benar';
+          benar++; box.classList.add('correct');
+          fb.className = 'feedback ok'; fb.innerHTML = '✔ Benar';
         } else {
-          box.classList.add('wrong');
-          fb.className = 'feedback no';
+          box.classList.add('wrong'); fb.className = 'feedback no';
           fb.innerHTML = `✘ Belum tepat. Jawaban benar: <b>${L[it.k]}. ${esc(it.o[it.k])}</b>`;
         }
       }
@@ -673,13 +916,10 @@ function periksaLatihan(key){
         const sel = box.querySelector('input:checked');
         const val = sel ? sel.value : null;
         if (val === it.k){
-          benar++;
-          box.classList.add('correct');
-          fb.className = 'feedback ok';
-          fb.innerHTML = '✔ Benar';
+          benar++; box.classList.add('correct');
+          fb.className = 'feedback ok'; fb.innerHTML = '✔ Benar';
         } else {
-          box.classList.add('wrong');
-          fb.className = 'feedback no';
+          box.classList.add('wrong'); fb.className = 'feedback no';
           fb.innerHTML = `✘ Belum tepat. Jawaban benar: <b>${it.k === 'B' ? 'Benar' : 'Salah'}</b>`;
         }
       }
@@ -689,13 +929,10 @@ function periksaLatihan(key){
         const ans = norm(inp.value);
         const ok  = ans.length > 0 && it.a.some(k => ans.includes(norm(k)));
         if (ok){
-          benar++;
-          box.classList.add('correct');
-          fb.className = 'feedback ok';
-          fb.innerHTML = '✔ Benar';
+          benar++; box.classList.add('correct');
+          fb.className = 'feedback ok'; fb.innerHTML = '✔ Benar';
         } else {
-          box.classList.add('wrong');
-          fb.className = 'feedback no';
+          box.classList.add('wrong'); fb.className = 'feedback no';
           fb.innerHTML = `✘ Belum tepat. Contoh jawaban: <b>${esc(it.a[0])}</b>`;
         }
       }
@@ -711,20 +948,14 @@ function periksaLatihan(key){
   box.classList.add('show');
   box.innerHTML =
     `Skor otomatis: <b class="big">${benar}</b> / ${total} soal &nbsp;(<b>${pct}%</b>)
-     <small>Perhitungan mencakup Pilihan Ganda, Benar–Salah, Menjodohkan, dan Isian Singkat.
-     Soal uraian dinilai mandiri melalui rambu-rambu jawaban.</small>`;
-
+     <small>Mencakup PG, B/S, Menjodohkan, dan Isian. Uraian dinilai mandiri.</small>`;
   box.scrollIntoView({ behavior:'smooth', block:'center' });
 }
 
-/* ============================================================
-   9. PLATFORM 2 — KUMPULKAN (kunci di akhir)
-   ============================================================ */
 function kumpulkan(key, otomatis){
   const t = timers[key];
   if (t.submitted) return;
-  t.submitted = true;
-  stopTimer(key);
+  t.submitted = true; stopTimer(key);
 
   const d = DATA[key];
   const panel = document.getElementById('panel-' + key);
@@ -737,8 +968,6 @@ function kumpulkan(key, otomatis){
       const box = panel.querySelector('#q-' + id);
       const no  = sec.start + i;
       box.classList.remove('correct','wrong');
-
-      /* kunci semua input */
       box.querySelectorAll('input,textarea').forEach(el => el.disabled = true);
 
       if (sec.type === 'pg' || sec.type === 'match'){
@@ -747,8 +976,7 @@ function kumpulkan(key, otomatis){
         const ok  = sel && Number(sel.value) === it.k;
         if (ok) benar++;
         box.classList.add(ok ? 'correct' : 'wrong');
-        rows.push({ no, tipe:LABEL[sec.type], ok,
-                    kunci:`${L[it.k]}. ${esc(it.o[it.k])}` });
+        rows.push({ no, tipe:LABEL[sec.type], ok, kunci:`${L[it.k]}. ${esc(it.o[it.k])}` });
       }
       else if (sec.type === 'bs'){
         total++;
@@ -756,8 +984,7 @@ function kumpulkan(key, otomatis){
         const ok  = sel && sel.value === it.k;
         if (ok) benar++;
         box.classList.add(ok ? 'correct' : 'wrong');
-        rows.push({ no, tipe:LABEL[sec.type], ok,
-                    kunci: it.k === 'B' ? 'Benar' : 'Salah' });
+        rows.push({ no, tipe:LABEL[sec.type], ok, kunci: it.k === 'B' ? 'Benar' : 'Salah' });
       }
       else if (sec.type === 'isian'){
         total++;
@@ -766,18 +993,15 @@ function kumpulkan(key, otomatis){
         const ok  = ans.length > 0 && it.a.some(k => ans.includes(norm(k)));
         if (ok) benar++;
         box.classList.add(ok ? 'correct' : 'wrong');
-        rows.push({ no, tipe:LABEL[sec.type], ok,
-                    kunci: esc(it.a[0]) });
+        rows.push({ no, tipe:LABEL[sec.type], ok, kunci: esc(it.a[0]) });
       }
       else if (sec.type === 'uraian'){
-        rows.push({ no, tipe:LABEL[sec.type], ok:null,
-                    kunci: esc(it.a) });
+        rows.push({ no, tipe:LABEL[sec.type], ok:null, kunci: esc(it.a) });
       }
     });
   });
 
   const pct = total ? Math.round(benar / total * 100) : 0;
-
   const daftarKunci = rows.map(r => {
     const mark = r.ok === null ? '•' : (r.ok ? '<span class="ok">✔</span>' : '<span class="no">✘</span>');
     return `<li>${mark} <span class="lbl">${r.tipe} No ${r.no}:</span> ${r.kunci}</li>`;
@@ -788,49 +1012,31 @@ function kumpulkan(key, otomatis){
   box.innerHTML =
     `${otomatis ? '⏰ <b>Waktu habis — jawaban otomatis dikumpulkan.</b><br>' : ''}
      Hasil: <b class="big">${benar}</b> / ${total} soal &nbsp;(<b>${pct}%</b>)
-     <small>Soal uraian tidak masuk skor otomatis — bandingkan jawabanmu dengan rambu-rambu di bawah.</small>
+     <small>Uraian tidak masuk skor otomatis.</small>
      <details class="kunci" ${otomatis ? 'open' : ''}>
        <summary>Lihat kunci jawaban &amp; rambu-rambu</summary>
        <ol>${daftarKunci}</ol>
      </details>`;
-
   updateTimerUI();
   box.scrollIntoView({ behavior:'smooth', block:'center' });
 }
 
-/* ============================================================
-   10. RESET (hanya Platform 1)
-   ============================================================ */
 function resetPanel(key){
   const panel = document.getElementById('panel-' + key);
-
-  panel.querySelectorAll('input[type="radio"], input[type="checkbox"]')
-       .forEach(el => el.checked = false);
-  panel.querySelectorAll('.answer-input, .answer-area')
-       .forEach(el => el.value = '');
+  panel.querySelectorAll('input[type="radio"], input[type="checkbox"]').forEach(el => el.checked = false);
+  panel.querySelectorAll('.answer-input, .answer-area').forEach(el => el.value = '');
   panel.querySelectorAll('.q').forEach(el => el.classList.remove('correct','wrong'));
-  panel.querySelectorAll('.feedback').forEach(el => {
-    el.className = 'feedback';
-    el.innerHTML = '';
-  });
-
+  panel.querySelectorAll('.feedback').forEach(el => { el.className = 'feedback'; el.innerHTML = ''; });
   const box = document.getElementById('score-' + key);
-  box.classList.remove('show');
-  box.innerHTML = '';
-
+  box.classList.remove('show'); box.innerHTML = '';
   window.scrollTo({ top:0, behavior:'smooth' });
 }
 
-/* ============================================================
-   11. EVENT TOMBOL
-   ============================================================ */
 document.addEventListener('click', e => {
   const c = e.target.closest('[data-check]');
   if (c){ periksaLatihan(c.dataset.check); return; }
-
   const s = e.target.closest('[data-submit]');
   if (s){ kumpulkan(s.dataset.submit, false); return; }
-
   const r = e.target.closest('[data-reset]');
   if (r){ resetPanel(r.dataset.reset); }
 });
